@@ -363,7 +363,8 @@ function all_paths(d::AbstractDAG, f::Symbol, l::Symbol; debug=false)
     gs = skeleton_graph(d)
     nb_dict = Dict()
     for i in 1:nv(d.g)
-        nb_dict[i] = neighbors(gs, i)
+        # Graphs >= 1.14 returns a read-only FrozenVector; setdiff! below needs a Vector
+        nb_dict[i] = collect(neighbors(gs, i))
     end
     debug && println(nb_dict)
     debug && println(gs.fadjlist)

@@ -118,3 +118,8 @@ println("Dag_pcalg_cmi")
     @test dsep(dag_1, dag_1.g, :x, :z, [:v, :w]) == true
 
 end
+# all_paths runs last: it adds reverse edges to the DAG's graph (skeleton_graph).
+@testset "all_paths" begin
+    paths = all_paths(dag_1, :x, :z)
+    @test Set(paths) == Set([[:x, :v, :z], [:x, :w, :z]])
+end
