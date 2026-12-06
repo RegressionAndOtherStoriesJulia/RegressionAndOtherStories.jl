@@ -1,7 +1,7 @@
 name = "RegressionAndOtherStories"
 uuid = "21324389-b050-441a-ba7b-9a837781bda0"
 authors = ["Rob J Goedman <goedman@icloud.com>"]
-version = "0.19.4"
+version = "0.19.5"
 
 [deps]
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
@@ -51,7 +51,7 @@ StanExt = "StanSample"
 [compat]
 CSV = "0.10.11, 1"
 CairoMakie = "0.11 - 0.15"
-CategoricalArrays = "0.10"
+CategoricalArrays = "0.10, 1"
 CausalInference = "0.15 - 0.19"
 DataFrames = "1.3"
 DataStructures = "0.18.11, 0.19"
@@ -63,7 +63,7 @@ Graphs = "1.8"
 KernelDensity = "0.6"
 LaTeXStrings = "1.3"
 Makie = "0.20 - 0.24"
-MetaGraphs = "0.7.2"
+MetaGraphs = "0.7.2, 0.8, 0.9"
 NamedArrays = "0.10"
 NamedTupleTools = "0.14"
 OrderedCollections = "1.4.1, 2"

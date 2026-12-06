@@ -38,7 +38,9 @@ function trankplot(df::DataFrame, param::AbstractString;
 
     for j in 1:4
         bv = bin_vector(ranks[:, j], 40)
-        s = [Meta.parse(string(split(string(cut(bv, 40)[i])[2:4], ":")[1])) for i in 1:40]
+        # Quantile bin index of the first 40 values (was parsed from the "Qn: ..." label,
+        # which CategoricalArrays 1 no longer produces)
+        s = levelcode.(cut(bv, 40))[1:40]
         for i in 1:40
             lines!([Float64(i), Float64(i+1)], [s[i], s[i]]; color=colors[j])
             if i == 1
