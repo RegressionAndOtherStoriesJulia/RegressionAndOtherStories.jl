@@ -321,7 +321,8 @@ end
    
 function skeleton_graph(d::AbstractDAG)
     if !isnothing(d.g)
-        fadjlist = copy(d.g.fadjlist)
+        # deepcopy: the inner vectors are appended to below and must not be d.g's own
+        fadjlist = deepcopy(d.g.fadjlist)
         for (f, edge) in enumerate(fadjlist)
             for l in edge
                 if !(f in fadjlist[l])

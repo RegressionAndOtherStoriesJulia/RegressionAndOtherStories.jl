@@ -118,8 +118,17 @@ println("Dag_pcalg_cmi")
     @test dsep(dag_1, dag_1.g, :x, :z, [:v, :w]) == true
 
 end
-# all_paths runs last: it adds reverse edges to the DAG's graph (skeleton_graph).
 @testset "all_paths" begin
+    fadj = deepcopy(dag_1.g.fadjlist)
+    n_edges = ne(dag_1.g)
+    bd = backdoor_criterion(dag_1, :x, :v)
+
     paths = all_paths(dag_1, :x, :z)
     @test Set(paths) == Set([[:x, :v, :z], [:x, :w, :z]])
+
+    # skeleton_graph (used by all_paths) must not modify the DAG's own graph
+    @test dag_1.g.fadjlist == fadj
+    @test ne(dag_1.g) == n_edges
+    @test backdoor_criterion(dag_1, :x, :v) == bd
+    @test Set(all_paths(dag_1, :x, :z)) == Set(paths)
 end
