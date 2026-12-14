@@ -6,6 +6,9 @@ on:
       - main
   pull_request:
 
+env:
+  JULIA_CMDSTAN_HOME: "/home/runner/cmdstan-2.35.0/"
+
 jobs:
   test:
     runs-on: ${{ matrix.os }}
@@ -19,6 +22,12 @@ jobs:
         arch:
           - x64
     steps:
+      - name: Install CmdStan (the tests fit a Stan model with StanSample.jl)
+        run: |
+          cd ~
+          wget https://github.com/stan-dev/cmdstan/releases/download/v2.35.0/cmdstan-2.35.0.tar.gz
+          tar -xzpf cmdstan-2.35.0.tar.gz
+          make -C $JULIA_CMDSTAN_HOME build
       - uses: actions/checkout@v4
       - uses: julia-actions/setup-julia@v2
         with:
