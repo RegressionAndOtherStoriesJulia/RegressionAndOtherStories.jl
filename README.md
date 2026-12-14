@@ -1,181 +1,114 @@
-# RegressionAndOtherStories.jl v0.13
+# RegressionAndOtherStories v1
 
-| **Project Status**          |  **Build Status** |
-|:---------------------------:|:-----------------:|
-|![][project-status-img] | ![][CI-build] |
+[![CI](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/actions/workflows/CI.yml)
+![Lifecycle](https://img.shields.io/badge/lifecycle-stable-green.svg)
 
-[CI-build]: https://github.com/stanjulia/StanSample.jl/workflows/CI/badge.svg?branch=master
+## Purpose
 
-[issues-url]: https://github.com/stanjulia/ROSbase.jl/issues
+[Regression and Other Stories](https://avehtari.github.io/ROS-Examples/) (ROS) by Andrew Gelman, Jennifer Hill and Aki Vehtari teaches applied regression through worked examples, with R code (rstanarm, brms) and data in [ROS-Examples](https://github.com/avehtari/ROS-Examples). The RegressionAndOtherStoriesJulia organization offers Julia projects that work through those examples, chapter by chapter, in [Pluto](https://plutojl.org) notebooks. Each project has a support package with the functions and datasets its notebooks use.
 
-[project-status-img]: https://img.shields.io/badge/lifecycle-experimental-orange.svg
+From v1, RegressionAndOtherStories.jl is an overview package: the entry point to these projects. This README describes them, compares their results with the book, and lists, per chapter, what still differs.
 
-## Note
+> **Note:** the support functions and datasets of RegressionAndOtherStories.jl v0.19 are still included in v1, but they will be dropped in v2. The projects no longer use them: each gets its functions and datasets from its own support package (below). Code that does `using RegressionAndOtherStories` for these functions should move to one of the support packages.
 
-After many years I have decided to step away from my work with Stan and Julia. My plan is to be around until the end of 2024 for support if someone decides to step in and take over further development and maintenance work.
+## The projects
 
-At the end of 2024 I'll archive the different packages and projects included in the Github organisations StanJulia, StatisticalRethingJulia and RegressionAndOtherStoriesJulia if no one is interested (and time-wise able!) to take on this work.
+| Project | Models written in | Support package | Status |
+|:--|:--|:--|:--|
+| [RegressionAndOtherStoriesCmdStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl) | Stan, run through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7 | [RegressionAndOtherStoriesCmdStanPlutoSupport.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl) (registered) | available |
+| RegressionAndOtherStoriesDHMCPluto.jl | Julia, sampled with [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | RegressionAndOtherStoriesDHMCPlutoSupport.jl | **not yet available** |
+| RegressionAndOtherStoriesTuringPluto.jl | [Turing.jl](https://github.com/TuringLang/Turing.jl) `@model`s | RegressionAndOtherStoriesTuringPlutoSupport.jl | **not yet available** |
 
-I have thoroughly enjoyed working on both Julia and Stan and see both projects mature during the last 15 or so years. And I will always be grateful for the many folks who have helped me on numerous occasions. Both the Julia and the Stan community are awesome to work with! Thanks a lot!
+**RegressionAndOtherStoriesCmdStanPluto** is the reference project. Its models are Stan programs with the priors of the book's rstanarm (`stan_glm`, `stan_polr`, …) and brms calls, so their results can be compared with the book's output. Where the book fits with maximum likelihood (`glm`, `lm`), the notebooks use GLM.jl. Its 36 ROS notebooks cover chapters 1 to 22 and appendix A, plus the health expenditure example, and were checked against the book: its examples, figures and numbers. It also has notebooks for a few chapters of Gelman and Hill's *Data Analysis Using Regression and Multilevel/Hierarchical Models* (ARM).
 
-## Purpose (once completed)
+**RegressionAndOtherStoriesDHMCPluto** (not yet available) will translate the Stan models of the CmdStan notebooks into plain Julia log densities, sampled with DynamicHMC.jl's NUTS.
 
-RegressionAndOtherStories.jl contains supporting (Julia) functions and the data files used in ["Regression and Other Stories"](https://avehtari.github.io/ROS-Examples/) by Andrew Gelham, Jennifer Hill and Aki Vehtari.
+**RegressionAndOtherStoriesTuringPluto** (not yet available) will translate the same models into Turing.jl.
 
-The package is also used in project SR2StanPluto.jl v9+, a revised inplementation of the [Statistical Rethinking](https://github.com/StatisticalRethinkingJulia) support functions using Makie.jl, CausalInference.jl and GraphViz.jl. 
+As in the [StatisticalRethinking](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) projects, the DynamicHMC and Turing notebooks are planned to end with the Stan version of their models, so that both can be run and their posteriors compared.
 
-## Contents
+The earlier projects [ROSStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/ROSStanPluto.jl) (StanSample.jl) and [ROSTuringPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/ROSTuringPluto.jl) use RegressionAndOtherStories.jl v0.x. They are superseded by the projects above.
 
-The **supporting functions** are intended to be used in (currently) 3 Julia projects (also under development), [ROSStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/ROSStanPluto.jl), [ROSTuringPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/ROSTuringPluto.jl) and [SR2StanPluto](https://xcelab.net/rm/statistical-rethinking/).
+## The support packages
 
-All currently available **data files** are in `.csv` format and located in the `data` directory.
+**RegressionAndOtherStoriesCmdStanPlutoSupport** holds the ROS datasets used by the notebooks (`ros_datadir`, and `arm_datadir` for ARM), with the scripts that made them from ROS-Examples. On top of CmdStan.jl it has `posterior_df`, `fit_summary` and `summary_value`, and it has the general helpers: `model_summary`, `hpdi`, `PI`, `link`, `simulate`, `lppd`, `waic`, `psisloo`, the plotting functions (`trankplot`, `pairplot`, `plot_model_coef`, …) and DAG functions with CausalInference.jl as an extension. Its README has a table for moving from StanSample.jl.
 
-If RegressionAndOtherStories.jl is loaded, the files can be read in as a DataFrame using e.g.:
+The DynamicHMC and Turing support packages are planned to hold the same datasets and general helpers, with their own sampling functions in place of the CmdStan.jl ones.
+
+Most of these functions came from RegressionAndOtherStories.jl v0.19 and [StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl). Collecting only what each project uses keeps its dependency tree small.
+
+## Which project to use
+
+* To follow the book with the models it runs (rstanarm and brms are front ends to Stan), use the **CmdStan** project. It needs a CmdStan installation.
+* To see the models written out in Julia, without a modelling language, use the **DynamicHMC** project, once available.
+* To use a probabilistic programming language in Julia, use the **Turing** project, once available.
+
+The CmdStan project runs on Julia 1.11 or later. Its notebooks activate the project's environment (`~/.julia/dev/RegressionAndOtherStoriesCmdStanPluto`), so clone the project into `~/.julia/dev`; its README shows how. It installs its support package from the registry.
+
+## Results per chapter
+
+The CmdStan notebooks were compared with the book's numbers and figures, chapter by chapter. The table lists each chapter's notebooks and what differs from the book; the project's `docs/Todo.md` gives every item with the book's values. Once the DynamicHMC and Turing projects are available, their columns will show, as in the StatisticalRethinking README, the number of models compared with Stan and the largest |z| = |mean − mean_Stan| / sd_Stan over their parameters.
+
+| Chapter | CmdStan notebooks | Differences from the book | DHMC vs Stan | Turing vs Stan |
+|:--|:-:|:--|:-:|:-:|
+| 1. Overview | 1 | – | – | – |
+| 2. Data and measurement | 2 | figures 2.5 and 2.13 (no data) | – | – |
+| 3. Some basic methods in mathematics and probability | 1 | – | – | – |
+| 4. Statistical inference | 1 | – | – | – |
+| 5. Simulation | 1 | – | – | – |
+| 6. Background on regression modeling | 1 | – | – | – |
+| 7. Linear regression with a single predictor | 1 | 100 fake datasets instead of 1000; rounding | – | – |
+| 8. Fitting regression models | 1 | within a fraction of an sd | – | – |
+| 9. Prediction and Bayesian inference | 1 | – | – | – |
+| 10. Linear regression with multiple predictors | 2 | interaction fit, within one sd | – | – |
+| 11. Assumptions, diagnostics, and model evaluation | 2 | two examples (no data); simulated data | – | – |
+| 12. Transformations and regression | 2 | figure 12.6 (no data); random folds | – | – |
+| 13. Logistic regression | 2 | simulated data | – | – |
+| 14. Working with logistic regression | 2 | figure 14.7 (an illustration); simulated data; 1968 subset | – | – |
+| 15. Other generalized linear models | 3 | death sentence example (no data) | – | – |
+| 16. Design and sample size decisions | 2 | rounding | – | – |
+| 17. Poststratification and missing-data imputation | 2 | Xbox survey and censored data (no data) | – | – |
+| 18. Causal inference and randomized experiments | 1 | design simulation added | – | – |
+| 19. Causal inference using regression on the treatment variable | 2 | interaction, within one sd; figure 19.10 | – | – |
+| 20. Observational studies with all confounders assumed to be measured | 2 | matching with replacement | – | – |
+| 21. Additional topics in causal inference | 2 | twin-pairs simulation added | – | – |
+| 22. Advanced regression and multilevel models | 1 | splines and loess replaced | – | – |
+| A. Computing in R | 1 | – | – | – |
+
+In the DHMC and Turing columns, "–" means not yet available. Chapter 2's second notebook is the health expenditure example.
+
+## Open items per chapter
+
+The comparison of the CmdStan notebooks with the book left these differences (the project's `docs/Todo.md` gives all items, with the book's values):
+
+* **No data in ROS-Examples.** Figures 2.5 and 2.13, figures 11.15 and 11.16 and section 11.7, figure 12.6, the death sentence example of chapter 15, the Xbox survey (figures 17.3 to 17.5) and the censored death penalty appeals (figure 17.8) are left out.
+* **Simulated data.** Julia's random numbers are not R's, so simulated examples (chapters 7, 11, 13 and 14, among others) give different numbers than the book; only the conclusions carry over.
+* **Chapter 19.** The regression of figure 19.10 gives −1.62, the book −1.5. −1.62 is the exact value for the book's table, and ROS-Examples has no code for it.
+* **Chapter 20.** Matching with replacement rests on few distinct controls, so its estimates move several points with small changes in the propensity scores: with states 9.3, against the book's 6.7.
+* **Chapter 22.** rstanarm's `stan_gamm4` is replaced by a penalized B-spline model in Stan, and R's `loess` by a small Julia loess with R's defaults.
+* **Appendix B** (ten quick tips) is text only and has no notebook.
+
+Throughout, the notebooks fit Stan models with rstanarm's default priors, so the last digit of a summary can differ from the book's `stan_glm` output.
+
+## Installation
+
+To work through the book, install one of the projects as its README shows; RegressionAndOtherStories.jl itself is not needed.
+
+The package can still be added, for its v0.19 support functions and datasets:
+
+```julia
+] add RegressionAndOtherStories
 ```
-hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
-```
 
-For that purpose `ros_datadir()` is exported.
-
-If needed, Stata files (`.dat`) have been converted to `.csv` files as is illustrated by a few scripts in the `scripts` directory, e.g. see `scripts\hdi.jl`. To access the Stata files in the R package [ROS-Examples](https://github.com/avehtari/ROS-Examples) RegressionAndOtherStories.jl expects the environment variable `JULIA_ROS_HOME` to be defined, e.g.:
-```
-ENV["JULIA_ROS_HOME"] = expanduser("~/Projects/R/ROS-Examples")
-```
-
-R itself does not necessarily need to be installed for this to work. 
-
-If so desired, direct use of the Stata files is also possible as the Stata to .csv file conversion scripts mentioned above show.
-
-## Approach
-
-RegressionAndOtherStories.jl v9+ is using Julia's package extension option. In particular Turing, Stan, Makie, GraphViz and CausalInference, if needed, are included as extensions.
-
-Over time I might minimize the use of AlgebraOfGraphics.jl. It is a nice package but also a bit more difficult to tailor (compared to Makie/CairoMakie).
-
-I expect I can use ParetoSmoothedImportanceSampling.jl as is but will take another look at PSIS.jl and ParetoSmooth.jl when revising the relevant chapters.
-
-## Project maintenance for Pluto notebooks
-
-In the subdirectory `src/Maintenance/reset_notebooks.jl` is a function I use in the Pluto notebook projects (SR2StanPluto, ROSStanPluto, etc.). The function potentially makes three changes to selected notebooks: 
-
-1. If it finds a line starting with `Pkg.activate` it disables that line if `reset_activate = true`.
-
-2. If it finds a line starting with `#Pkg.activate` it enables that line if `set_activate = true`.
-
-3. It removes the Project and Manifest sections of all notebooks selected for reset. See the maintenance notebooks in projects such as SR2StanPluto and ROSStanPluto.
-
-Using `Pkg.activate(...)` is useful if your workflow uses many different notebooks. E.g., in my workflow I `] up` the project `SR2StanPluto` in the REPL before I start opening individual notebooks in Pluto. 
-
-## Issues, comments and questions
-
-Please file issues, comments and questions [here](https://github.com/stanjulia/ROSbase.jl/issues).
-
-Pull requests are also welcome.
+These will be dropped in v2, after which the package contains only this overview.
 
 ## Versions
 
-### Versions 0.12 and 0.13
+### Version 1.0.0
 
-1. Switching to PCDAG and FCIDAG when using CausalInference.jl.
+1. RegressionAndOtherStories.jl becomes the overview package of the RegressionAndOtherStoriesJulia projects. Its v0.19 support functions and datasets are still included, but will be dropped in v2.
 
-### Version 0.11
-
-1. Redone working with CausalInference.jl.
-2. Added introductory CausalInference notebooks.
-
-### Version 0.10
-
-1. Redone DAG struct.
-2. Use GraphViz with CairoMakie.
-3. switch to use CairoMakie instead of GLMakie.
-
-### Version 0.9
-
-1. Switch to extensions.
-2. Added simulate function.
-3. Added scale_df_cols! (scale! conflicted with Makie and other packages).
-4. Switching to CausalInference.jl as a replacement for StructuralCausalModels.jl.
-5. Possibly switching to either PSIS.jl or ParetoSmooth.jl as a replacement for ParetoSmoothedImportanceSampling.jl.
-6. Switched to Makie.jl and GLMakie.jl as back-end.
-7. Use of GraphViz.jl to display DAGs.
-
-### Versions 0.7 and 0.8
-
-1. Primarily following package updates.
-
-### Version 0.6.1
-
-1. Changed back to use DataFrames directly as basis for summaries.
-2. Use getindex to access single elements in summary DataFrames (first argument taken vrom `parameters` column in df)
-3. For Stan use array() to group nested columns into a matrix. For Turing continue to use nested_column_to_array.
-
-### Release 0.5.0
-
-1. Added DataFrame operatior function (not exported).
-2. Added errorbars_mean and errorbars_draws.
-3. Added nested_column_to_array.
-4. Made model_summary String/Symbol agnostic.
-
-### Release 0.4.5
-
-1. Doc fixes by Pietro Monticone
-2. Added model_summary(::SampleModel).
-
-### Release 0.4.x
-
-1. Model_summary and plot_chains (accept both Symbol and Strings)
-2. Focus on Appendices A and B.
-3. Focus on chapters 4, 5, 6, 7
-
-### Versions 0.3.6 - 0.3.10
-
-1. Fine tuning working with ros_functions and ros_notebooks.
-
-### Release 0.3.5
-
-1. Added maintenance functions for a (large) set of notebooks.
-
-### Release 0.3.4
-
-1. Is tagging using JuliaHub with setting branch name working?
-
-### Version 0.3.3
-
-1. Add initial version of notebook maintenance routines.
-2. Tag this version (if not done by TagBot)
-
-### Version 0.3.2
-
-1. Fix Makie and AoG glue scripts.
-
-### Version 0.3.1
-
-1. StatsFuns compat entry to 1.0.
-
-### Version 0.3.0 (under development)
-
-1. Switch back to using Requires.jl
-2. Switch to using `eachindex()` where appropriate.
-3. Experimental versions for chapter 3.
-
-### Version 0.2.4
-
-1. Chapter 2 mostly done
-2. Added trankplot function
-
-### Version 0.2.0
-
-1. Support for the 5 examples from chapter 1 done.
-2. Added plot_chains() and model_summary() functions.
-3. Added Makie and AlgebraOfGraphics as dependencies.
-
-Note: Source files for Makie/AoG are all in src/Makie/ to simplify moving those to a separate repo (not my intention right now, but still).
-
-4. In sync with both ROS[Turing|Stan]Pluto projects tagged 2.3 and up.
-
-### Version 0.1.0
-
-1. Initial commit (to registrate the package for usage in projects).
+Earlier versions are described in the git history.
 
 ## References
 
@@ -213,3 +146,10 @@ A good book to understand most of the Julia constructs used in this book is:
 
 12. [Bogumił Kamiński: Julia for Data Analysis](https://www.manning.com/books/julia-for-data-analysis).
 
+## Acknowledgements
+
+Of course, without the excellent textbook by Andrew Gelman, Jennifer Hill and Aki Vehtari, and their examples and data in ROS-Examples, this package would not have been possible.
+
+## Questions and issues
+
+Questions and contributions are very welcome, as are feature requests and suggestions. Please open an [issue](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/issues) if you encounter any problems or have a question.
