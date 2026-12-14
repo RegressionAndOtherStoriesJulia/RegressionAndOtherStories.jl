@@ -16,16 +16,18 @@ From v1, RegressionAndOtherStories.jl is an overview package: the entry point to
 | Project | Models written in | Support package | Status |
 |:--|:--|:--|:--|
 | [RegressionAndOtherStoriesCmdStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl) | Stan, run through [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) v7 | [RegressionAndOtherStoriesCmdStanPlutoSupport.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl) (registered) | available |
-| RegressionAndOtherStoriesDHMCPluto.jl | Julia, sampled with [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | RegressionAndOtherStoriesDHMCPlutoSupport.jl | **not yet available** |
-| RegressionAndOtherStoriesTuringPluto.jl | [Turing.jl](https://github.com/TuringLang/Turing.jl) `@model`s | RegressionAndOtherStoriesTuringPlutoSupport.jl | **not yet available** |
+| [RegressionAndOtherStoriesDHMCPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPluto.jl) | Julia, sampled with [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [RegressionAndOtherStoriesDHMCPlutoSupport.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPlutoSupport.jl) (not yet registered) | in progress: getting-started notebook only |
+| [RegressionAndOtherStoriesTuringPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesTuringPluto.jl) | [Turing.jl](https://github.com/TuringLang/Turing.jl) `@model`s | [RegressionAndOtherStoriesTuringPlutoSupport.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesTuringPlutoSupport.jl) (not yet registered) | in progress: getting-started notebook only |
 
 **RegressionAndOtherStoriesCmdStanPluto** is the reference project. Its models are Stan programs with the priors of the book's rstanarm (`stan_glm`, `stan_polr`, …) and brms calls, so their results can be compared with the book's output. Where the book fits with maximum likelihood (`glm`, `lm`), the notebooks use GLM.jl. Its 36 ROS notebooks cover chapters 1 to 22 and appendix A, plus the health expenditure example, and were checked against the book: its examples, figures and numbers. It also has notebooks for a few chapters of Gelman and Hill's *Data Analysis Using Regression and Multilevel/Hierarchical Models* (ARM).
 
-**RegressionAndOtherStoriesDHMCPluto** (not yet available) will translate the Stan models of the CmdStan notebooks into plain Julia log densities, sampled with DynamicHMC.jl's NUTS.
+**RegressionAndOtherStoriesDHMCPluto** (in progress) will translate the Stan models of the CmdStan notebooks into plain Julia log densities, sampled with DynamicHMC.jl's NUTS.
 
-**RegressionAndOtherStoriesTuringPluto** (not yet available) will translate the same models into Turing.jl.
+**RegressionAndOtherStoriesTuringPluto** (in progress) will translate the same models into Turing.jl.
 
-As in the [StatisticalRethinking](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) projects, the DynamicHMC and Turing notebooks are planned to end with the Stan version of their models, so that both can be run and their posteriors compared.
+So far each of the two projects has one notebook, `00-Getting started.jl`: the election model of chapter 7, translated and compared with Stan. Their `docs/Todo.md` lists the translation status of every CmdStan notebook.
+
+As in the [StatisticalRethinking](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) projects, the DynamicHMC and Turing notebooks end with the Stan version of their models, so that both can be run and their posteriors compared.
 
 The earlier projects [ROSStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/ROSStanPluto.jl) (StanSample.jl) and [ROSTuringPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/ROSTuringPluto.jl) use RegressionAndOtherStories.jl v0.x. They are superseded by the projects above.
 
@@ -33,21 +35,21 @@ The earlier projects [ROSStanPluto.jl](https://github.com/RegressionAndOtherStor
 
 **RegressionAndOtherStoriesCmdStanPlutoSupport** holds the ROS datasets used by the notebooks (`ros_datadir`, and `arm_datadir` for ARM), with the scripts that made them from ROS-Examples. On top of CmdStan.jl it has `posterior_df`, `fit_summary` and `summary_value`, and it has the general helpers: `model_summary`, `hpdi`, `PI`, `link`, `simulate`, `lppd`, `waic`, `psisloo`, the plotting functions (`trankplot`, `pairplot`, `plot_model_coef`, …) and DAG functions with CausalInference.jl as an extension. Its README has a table for moving from StanSample.jl.
 
-The DynamicHMC and Turing support packages are planned to hold the same datasets and general helpers, with their own sampling functions in place of the CmdStan.jl ones.
+[RegressionAndOtherStoriesDHMCPlutoSupport](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPlutoSupport.jl) and [RegressionAndOtherStoriesTuringPlutoSupport](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesTuringPlutoSupport.jl) hold the same datasets and general helpers, with their own sampling functions in place of the CmdStan.jl ones (`dhmc_sample`, `dhmc_quap`; `turing_sample`, `turing_quap`). CmdStan.jl is optional in both: loading it adds `compare_with_stan`. They come from the StatisticalRethinking DynamicHMC and Turing support packages. Neither is registered yet: the projects find them through `[sources]`, so clone each next to its project in `~/.julia/dev`.
 
 Most of these functions came from RegressionAndOtherStories.jl v0.19 and [StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl). Collecting only what each project uses keeps its dependency tree small.
 
 ## Which project to use
 
 * To follow the book with the models it runs (rstanarm and brms are front ends to Stan), use the **CmdStan** project. It needs a CmdStan installation.
-* To see the models written out in Julia, without a modelling language, use the **DynamicHMC** project, once available.
-* To use a probabilistic programming language in Julia, use the **Turing** project, once available.
+* To see the models written out in Julia, without a modelling language, use the **DynamicHMC** project (in progress).
+* To use a probabilistic programming language in Julia, use the **Turing** project (in progress).
 
 The CmdStan project runs on Julia 1.11 or later. Its notebooks activate the project's environment (`~/.julia/dev/RegressionAndOtherStoriesCmdStanPluto`), so clone the project into `~/.julia/dev`; its README shows how. It installs its support package from the registry.
 
 ## Results per chapter
 
-The CmdStan notebooks were compared with the book's numbers and figures, chapter by chapter. The table lists each chapter's notebooks and what differs from the book; the project's `docs/Todo.md` gives every item with the book's values. Once the DynamicHMC and Turing projects are available, their columns will show, as in the StatisticalRethinking README, the number of models compared with Stan and the largest |z| = |mean − mean_Stan| / sd_Stan over their parameters.
+The CmdStan notebooks were compared with the book's numbers and figures, chapter by chapter. The table lists each chapter's notebooks and what differs from the book; the project's `docs/Todo.md` gives every item with the book's values. As the DynamicHMC and Turing notebooks are translated, their columns will show, as in the StatisticalRethinking README, the number of models compared with Stan and the largest |z| = |mean − mean_Stan| / sd_Stan over their parameters.
 
 | Chapter | CmdStan notebooks | Differences from the book | DHMC vs Stan | Turing vs Stan |
 |:--|:-:|:--|:-:|:-:|
@@ -75,7 +77,7 @@ The CmdStan notebooks were compared with the book's numbers and figures, chapter
 | 22. Advanced regression and multilevel models | 1 | splines and loess replaced | – | – |
 | A. Computing in R | 1 | – | – | – |
 
-In the DHMC and Turing columns, "–" means not yet available. Chapter 2's second notebook is the health expenditure example.
+In the DHMC and Turing columns, "–" means not yet translated. Chapter 2's second notebook is the health expenditure example.
 
 ## Open items per chapter
 
