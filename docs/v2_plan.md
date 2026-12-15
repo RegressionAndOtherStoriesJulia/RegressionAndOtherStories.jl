@@ -1,7 +1,8 @@
 # Plan: RegressionAndOtherStories.jl v2.0.0 and the three support packages
 
 Status: 15 December 2026. Decisions R1–R6 taken as recommended (section 5).
-Nothing has been changed yet; all steps (section 4) are open.
+Steps 1–4 are done on branches (section 6); the notebook runs, the READMEs and
+the registrations are open.
 
 This plan follows the StatisticalRethinking.jl v6 plan
 (`StatisticalRethinking.jl/docs/v6_plan.md`) and reuses its structure.
@@ -347,3 +348,35 @@ Each step leaves all three notebook projects running.
 * **R6.** The DHMC and Turing support packages change only after
   StatisticalRethinking.jl v6 is registered (which itself waits for the
   Turing registration, its D5). Their registration waits for this plan.
+
+## 6. Implementation notes
+
+The work so far, on branches that are not merged or pushed:
+
+| Repository | Branch | Commit | Result |
+|---|---|---|---|
+| StatisticalRethinking.jl | `v6` | `d68178b5` | `posterior_df(::StanResult; nested = true)` (R4); its tests pass |
+| RegressionAndOtherStories.jl | `v2` | `3e3615d` | v2.0.0: re-exports StatisticalRethinking.jl, adds the data, `ros_datadir`, `arm_datadir`, `jitter`; 76 tests pass |
+| RegressionAndOtherStoriesCmdStanPlutoSupport | `v0.3` | `0f2297e` | v0.3.0, a thin wrapper; 17 tests pass |
+| RegressionAndOtherStoriesDHMCPlutoSupport | `v0.2` | `bf2d13b` | v0.2.0, the DynamicHMC code only; 50 tests pass |
+| RegressionAndOtherStoriesTuringPlutoSupport | `v0.2` | `84bc551` | v0.2.0, the Turing code only; 49 tests pass |
+| the three notebook projects | `v0.3` / `v0.2` | – | point to the local support packages |
+
+Choices made while implementing:
+
+* The DHMC and Turing support packages take their code from
+  StatisticalRethinkingDHMCPlutoSupport and StatisticalRethinkingTuringPlutoSupport
+  v0.2 (built on StatisticalRethinking.jl v6), which is identical to theirs apart
+  from what StatisticalRethinking.jl now holds.
+* `draws_array` and `quap_summary` are used inside the DHMC and Turing code, so
+  they stay as internal helpers; they are no longer exported. `transformation`
+  and `turing_model` went with `Regression`.
+* `ros_path` and `ros_data` are not in the package; the data scripts get them
+  from `scripts/ros_examples.jl`.
+* The support packages keep re-exporting the packages the notebooks used through
+  them before (CategoricalArrays, Dates, DataStructures, NamedTupleTools,
+  OrderedCollections, DelimitedFiles, Unicode, and MetaGraphs for CmdStan), so
+  the notebooks' `using` cells need no change.
+* Only the RegressionAndOtherStories.jl data, scripts and code are on its `v2`
+  branch; its README is still the v1 one (step 7).
+
