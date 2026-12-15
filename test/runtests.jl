@@ -1,4 +1,5 @@
 using RegressionAndOtherStories
+using CmdStan     # loads the CmdStanExt extension; running Stan needs ENV["CMDSTAN"]
 using Test
 
 @testset "RegressionAndOtherStories" begin
@@ -25,13 +26,7 @@ using Test
         @test all(abs.(jitter.(zeros(100), 0.1)) .<= 0.1)
     end
 
-    @testset "re-exported from StatisticalRethinking" begin
-        for f in (:model_summary, :posterior_df, :summary_value, :link, :lppd,
-                  :psisloo, :pk_qualify, :waic, :fit_summary, :loglik, :getellipsepoints,
-                  :plot_chains, :trankplot, :notebook_layout, :default_figure_resolution,
-                  :binomial_logit_lpmf, :poisson_log_lpmf, :neg_binomial_2_log_lpmf,
-                  :ordered_logistic_lpmf, :logistic, :log1pexp, Symbol("scale_df_cols!"))
-            @test Base.isexported(RegressionAndOtherStories, f)
-        end
-    end
+    include(joinpath(@__DIR__, "test_functions.jl"))
+    include(joinpath(@__DIR__, "test_makie.jl"))
+    include(joinpath(@__DIR__, "test_cmdstan.jl"))
 end

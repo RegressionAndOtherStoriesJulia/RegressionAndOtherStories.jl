@@ -19,20 +19,11 @@ jobs:
           - '1.11'
           - '1'
     steps:
-      # Until StatisticalRethinking.jl v6 is registered, Project.toml finds it
-      # next to this package through [sources]: check out both side by side.
       - uses: actions/checkout@v4
-        with:
-          path: RegressionAndOtherStories
-      - uses: actions/checkout@v4
-        with:
-          repository: StatisticalRethinkingJulia/StatisticalRethinking.jl
-          ref: v6
-          path: StatisticalRethinking
       - uses: julia-actions/setup-julia@v2
         with:
           version: ${{ matrix.version }}
       - uses: julia-actions/cache@v2
-      - name: Run the tests
-        working-directory: RegressionAndOtherStories
-        run: julia --project=. -e 'using Pkg; Pkg.test()'
+      - uses: julia-actions/julia-buildpkg@v1
+      # Without CMDSTAN set, the Stan tests are skipped
+      - uses: julia-actions/julia-runtest@v1

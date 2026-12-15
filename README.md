@@ -7,7 +7,7 @@
 
 [Regression and Other Stories](https://avehtari.github.io/ROS-Examples/) (ROS) by Andrew Gelman, Jennifer Hill and Aki Vehtari teaches applied regression through worked examples, with R code (rstanarm, brms) and data in [ROS-Examples](https://github.com/avehtari/ROS-Examples). The RegressionAndOtherStoriesJulia organization offers Julia projects that work through those examples, chapter by chapter, in [Pluto](https://plutojl.org) notebooks. Each project has a support package with the functions and datasets its notebooks use.
 
-RegressionAndOtherStories.jl is the shared base of these projects: it holds the ROS and ARM datasets the notebooks read (`ros_datadir`, `arm_datadir`) and re-exports [StatisticalRethinking.jl](https://github.com/StatisticalRethinkingJulia/StatisticalRethinking.jl) v6, which has the general functions (`model_summary`, `link`, `lppd`, `psisloo`, the plotting functions, …). Each project's support package re-exports it and adds the code for its sampler. This README also describes the projects, compares their results with the book, and lists, per chapter, what still differs.
+RegressionAndOtherStories.jl is the shared base of these projects: it holds the ROS and ARM datasets the notebooks read (`ros_datadir`, `arm_datadir`) and the functions the notebooks share (`posterior_df`, `model_summary`, `link`, `lppd`, `psisloo`, the plotting functions, …). It does not depend on StatisticalRethinking.jl: the functions started there, but ROS keeps its own copy, so changes made for the Statistical Rethinking projects don't affect the ROS notebooks. Each project's support package re-exports it and adds the code for its sampler. This README also describes the projects, compares their results with the book, and lists, per chapter, what still differs.
 
 > **Note:** v2 is breaking. The v0.19 support functions that v1 still contained (and the raw ROS-Examples and ARM files no notebook reads) are gone; `docs/v2_plan.md` lists what was removed and why.
 
@@ -33,13 +33,13 @@ The earlier projects [ROSStanPluto.jl](https://github.com/RegressionAndOtherStor
 
 ## The support packages
 
-Each project loads one support package, which re-exports RegressionAndOtherStories.jl (and through it StatisticalRethinking.jl) and adds the code of its sampler:
+Each project loads one support package, which re-exports RegressionAndOtherStories.jl and adds the code of its sampler:
 
-* **RegressionAndOtherStoriesCmdStanPlutoSupport** adds CmdStan.jl. Loading CmdStan activates StatisticalRethinking.jl's methods for Stan results: `posterior_df` (with `nested = true` for one column per program variable), `fit_summary`, `distr`.
+* **RegressionAndOtherStoriesCmdStanPlutoSupport** adds CmdStan.jl. Loading CmdStan activates RegressionAndOtherStories.jl's methods for Stan results: `posterior_df` (with `nested = true` for one column per program variable), `fit_summary`, `distr`.
 * **RegressionAndOtherStoriesDHMCPlutoSupport** adds DynamicHMC.jl and TransformVariables.jl, with `dhmc_sample`, `dhmc_summary`, `dhmc_quap` and `posterior_df` of their results.
 * **RegressionAndOtherStoriesTuringPlutoSupport** adds Turing.jl, with `turing_sample`, `turing_summary`, `turing_quap` and `posterior_df` of their results.
 
-The DHMC and Turing packages also have `compare_with_stan`, which runs the Stan version of a model next to its translation once CmdStan.jl is loaded. The Stan-style log mass functions their models use (`binomial_logit_lpmf`, `poisson_log_lpmf`, …) come from StatisticalRethinking.jl.
+The DHMC and Turing packages also have `compare_with_stan`, which runs the Stan version of a model next to its translation once CmdStan.jl is loaded. The Stan-style log mass functions their models use (`binomial_logit_lpmf`, `poisson_log_lpmf`, …) come from RegressionAndOtherStories.jl.
 
 ## Which project to use
 
@@ -113,7 +113,7 @@ hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
 
 ### Version 2.0.0
 
-1. RegressionAndOtherStories.jl becomes the shared base of the three support packages: it re-exports StatisticalRethinking.jl v6 and holds the datasets the notebooks read (from the CmdStan support package, with the scripts that made them from ROS-Examples).
+1. RegressionAndOtherStories.jl becomes the shared base of the three support packages: it holds the datasets the notebooks read (from the CmdStan support package, with the scripts that made them from ROS-Examples) and the functions the notebooks share. It no longer depends on other packages of the ROS or Statistical Rethinking sets.
 2. Breaking: the v0.19 support functions, the `Requires` and StanSample.jl code, the raw ROS-Examples and ARM data files, and `ros_path`, `ros_data`, `armm_datadir` are removed. See `docs/v2_plan.md`.
 
 ### Version 1.0.0
