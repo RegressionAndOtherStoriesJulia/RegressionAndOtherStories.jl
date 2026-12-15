@@ -2,5 +2,8 @@
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 RegressionAndOtherStories = "21324389-b050-441a-ba7b-9a837781bda0"
 
+[sources]
+RegressionAndOtherStories = {path = ".."}
+
 [compat]
 Documenter = "1"
