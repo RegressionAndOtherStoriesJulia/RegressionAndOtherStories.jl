@@ -1,8 +1,8 @@
 # Plan: RegressionAndOtherStories.jl v2.0.0 and the three support packages
 
 Status: 15 December 2026. Decisions R1–R6 taken as recommended (section 5).
-Steps 1–4 are done on branches (section 6); the notebook runs, the READMEs and
-the registrations are open.
+Steps 1–5 and 7 are done on local branches (section 6); pushing them and the
+registrations (step 6) are open.
 
 This plan follows the StatisticalRethinking.jl v6 plan
 (`StatisticalRethinking.jl/docs/v6_plan.md`) and reuses its structure.
@@ -351,7 +351,7 @@ Each step leaves all three notebook projects running.
 
 ## 6. Implementation notes
 
-The work so far, on branches that are not merged or pushed:
+The work so far, on local branches that are not merged or pushed:
 
 | Repository | Branch | Commit | Result |
 |---|---|---|---|
@@ -360,7 +360,9 @@ The work so far, on branches that are not merged or pushed:
 | RegressionAndOtherStoriesCmdStanPlutoSupport | `v0.3` | `0f2297e` | v0.3.0, a thin wrapper; 17 tests pass |
 | RegressionAndOtherStoriesDHMCPlutoSupport | `v0.2` | `bf2d13b` | v0.2.0, the DynamicHMC code only; 50 tests pass |
 | RegressionAndOtherStoriesTuringPlutoSupport | `v0.2` | `84bc551` | v0.2.0, the Turing code only; 49 tests pass |
-| the three notebook projects | `v0.3` / `v0.2` | – | point to the local support packages |
+| RegressionAndOtherStoriesCmdStanPluto | `v0.3` | `e5fd499` | all 46 notebooks run |
+| RegressionAndOtherStoriesDHMCPluto | `v0.2` | `93b10d7` | all 37 notebooks run with `ROS_STAN=true`, `ROS_SLOW=true` |
+| RegressionAndOtherStoriesTuringPluto | `v0.2` | `484ce20` | the same |
 
 Choices made while implementing:
 
@@ -379,4 +381,12 @@ Choices made while implementing:
   the notebooks' `using` cells need no change.
 * Only the RegressionAndOtherStories.jl data, scripts and code are on its `v2`
   branch; its README is still the v1 one (step 7).
+* The notebook runs check that every cell executes. A recheck of the Stan
+  comparisons of notebooks 09 and 15.02 in both projects gave largest |z| values
+  of 0.068 (DynamicHMC) and 0.067 (Turing). These differ from the values in the
+  projects' `docs/Todo.md`, as reruns did before this change: the sampler code
+  is unchanged, and the Stan side of each comparison is a new fit on each run.
+* The support packages' and the DHMC and Turing projects' CI check out
+  RegressionAndOtherStories.jl (`v2`) and StatisticalRethinking.jl (`v6`) next to
+  them, so these branches need to be pushed before that CI can run.
 
