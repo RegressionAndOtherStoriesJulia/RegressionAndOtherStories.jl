@@ -31,7 +31,7 @@ CmdStanExt = "CmdStan"
 MakieExt = "Makie"
 
 [compat]
-CSV = "0.10.11, 1"
+CSV = "0.10.13, 1"
 CategoricalArrays = "0.10, 1"
 CmdStan = "7"
 DataFrames = "1.3"
