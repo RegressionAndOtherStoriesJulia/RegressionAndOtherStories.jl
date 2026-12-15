@@ -1,8 +1,10 @@
 # Plan: RegressionAndOtherStories.jl v2.0.0 and the three support packages
 
-Status: 15 December 2026. Decisions R1–R6 taken as recommended (section 5).
-Steps 1–5 and 7 are done on local branches (section 6); pushing them and the
-registrations (step 6) are open.
+Status: 15 December 2026. Decisions R1–R6 taken as recommended (section 5);
+R1 was then reversed: RegressionAndOtherStories.jl v2 does not depend on
+StatisticalRethinking.jl, and R4 and R6 changed with it. Steps 1–5 and 7 are
+done on branches that are pushed but not merged (section 6); the registrations
+(step 6) are open.
 
 This plan follows the StatisticalRethinking.jl v6 plan
 (`StatisticalRethinking.jl/docs/v6_plan.md`) and reuses its structure.
@@ -23,8 +25,9 @@ to their own sampler.
 * Every function that a package keeps is used by its notebooks: shared code in
   all three projects, support code in its own project.
 * Most of the shared code is already in StatisticalRethinking.jl v6, file for
-  file. RegressionAndOtherStories.jl v2 builds on it instead of keeping a
-  fourth copy (decision R1).
+  file. RegressionAndOtherStories.jl v2 takes its own copy of the part the ROS
+  notebooks use, so it does not depend on StatisticalRethinking.jl
+  (decision R1, revised).
 
 ## 1. Where things stand
 
@@ -192,34 +195,44 @@ RegressionAndOtherStories.jl/
   data/                  the support packages' data/ (section 3)
   scripts/               the chNNdata.jl scripts that made the derived datasets
   src/
-    RegressionAndOtherStories.jl   @reexport using StatisticalRethinking;
-                                   ros_datadir, arm_datadir
-    general/jitter.jl
-  test/                  ros_datadir / arm_datadir, every data file readable,
-                         jitter
+    RegressionAndOtherStories.jl   ros_datadir, arm_datadir, jitter; re-exports
+                                   CSV, DataFrames, Distributions, StatsBase, …
+    interface.jl         posterior_df, fit_summary, distr (methods in the
+                         extensions and the support packages)
+    general/             link, model_summary, summary_value, scale_df_cols!,
+                         compare_posteriors, notebook_layout
+    loo/                 the Stan-style *_lpmf functions, lppd, psisloo,
+                         pk_qualify, waic, loglik
+    plotting/            getellipsepoints, the trankplot and plot_chains stubs
+  ext/
+    CmdStanExt.jl        posterior_df (with `nested`), fit_summary, distr,
+                         loglik for StanResult and QuapResult
+    MakieExt.jl          trankplot, plot_chains
+  test/
 ```
 
-* `@reexport using StatisticalRethinking` brings in everything in the "used by
-  all three" table, the `*_lpmf` functions, `compare_posteriors`,
-  `notebook_layout`, the StatsFuns functions, and the Stan-result methods
-  through StatisticalRethinking.jl's `CmdStanExt`.
-* Its own code is then small: `ros_datadir`, `arm_datadir` and `jitter`.
-  `scale_df_cols!`, `waic` and `fit_summary` come from StatisticalRethinking.jl
-  v6.
-* The `nested` keyword of `posterior_df(::StanResult)` is added to
-  StatisticalRethinking.jl v6's `CmdStanExt` (R4).
+* The functions are copied from StatisticalRethinking.jl v6, limited to the 18
+  that the ROS notebooks and support packages call (out of its 65 exports), with
+  the internal helpers they need.
+* It re-exports the same packages StatisticalRethinking.jl v6 does (CSV,
+  DataFrames, Distributions, StatsBase, Statistics, Random, LinearAlgebra,
+  NamedArrays, KernelDensity, LaTeXStrings, Graphs) and the StatsFuns
+  functions, so the notebooks' names don't change.
+* The `nested` keyword of `posterior_df(::StanResult)` is in its own
+  `CmdStanExt` (R4).
 * **Removed:** all of the v1 `src/` and `ext/` (including `Require/`, the
   `Requires` and StanSample dependencies, `Maintenance/reset_notebooks.jl`),
   the functions nothing uses (R5), and the raw data (R3).
 * Julia compat `1.11`, the same as the notebook projects.
 
-**The alternative that R1 turned down** (RegressionAndOtherStories.jl
-independent of StatisticalRethinking.jl): v2 would take the DHMC support package's
-`general/`, `comparison/`, `plotting/stubs.jl`, `notebook/layout.jl`,
-`utilities/`, `lpmf.jl`, `MakieExt` and a `CmdStanExt`, the same way
-StatisticalRethinking.jl v6 did, but without the DAG code. That is about 1200
-lines that would then exist in both StatisticalRethinking.jl and
-RegressionAndOtherStories.jl.
+**Why not depend on StatisticalRethinking.jl** (R1 as first decided): ROS is
+essentially finished, while StatisticalRethinking.jl keeps changing for its own
+book. With the dependency, a change made there (a summary's rounding or
+columns, a default) would reach every ROS notebook, and all of them would need
+rechecking; compat bounds only guard against declared breaking changes. It
+would also widen the ROS namespace with every new SR export. The cost of the
+copy is about 500 lines that rarely change; a fix in one copy can be ported to
+the other when needed.
 
 ### 2.2 RegressionAndOtherStoriesCmdStanPlutoSupport (next version 0.3.0)
 
@@ -280,13 +293,12 @@ until this plan is done.
 
 Each step leaves all three notebook projects running.
 
-1. **StatisticalRethinking.jl v6:** add the
-   `nested` keyword to `posterior_df(::StanResult)` in `CmdStanExt` (R4).
-   This is a small change on the `v6` branch, before v6 is registered.
+1. **`nested` keyword** for `posterior_df(::StanResult)` (R4). Done on
+   StatisticalRethinking.jl's `v6` branch first, then copied into
+   RegressionAndOtherStories.jl's own `CmdStanExt`.
 2. **RegressionAndOtherStories.jl, branch `v2`.**
    * Set the version to 2.0.0.
-   * Replace `src/` and `ext/` with section 2.1; depend on StatisticalRethinking
-     through `[sources]` until v6 is registered.
+   * Replace `src/` and `ext/` with section 2.1.
    * Replace `data/` (section 3) and move the data scripts.
    * New tests: every file in `data/` reads with `CSV.read`, and
      `ros_datadir` / `arm_datadir` resolve.
@@ -304,12 +316,11 @@ Each step leaves all three notebook projects running.
    notebook's `using RegressionAndOtherStoriesXPlutoSupport` cell stays as it
    is. Check that no notebook relied on a dropped function (section 1.4).
 6. **Register, in this order:**
-   1. StatisticalRethinking.jl v6.0.0 (its own plan);
-   2. RegressionAndOtherStories.jl v2.0.0, breaking, with release notes that
+   1. RegressionAndOtherStories.jl v2.0.0, breaking, with release notes that
       list the removed v1 functions and data;
-   3. the CmdStan support package 0.3.0, then the DHMC and Turing support
+   2. the CmdStan support package 0.3.0, then the DHMC and Turing support
       packages, each with compat `RegressionAndOtherStories = "2"`;
-   4. remove the temporary `[sources]` entries before each registration, and
+   3. remove the temporary `[sources]` entries before each registration, and
       from the notebook projects afterwards.
 7. **Docs and READMEs.**
    * The RegressionAndOtherStories.jl README describes v2 as the shared base
@@ -322,14 +333,12 @@ Each step leaves all three notebook projects running.
 
 ## 5. Decisions (taken 15 December 2026)
 
-* **R1.** RegressionAndOtherStories.jl v2 builds on StatisticalRethinking.jl
-  v6: it does `@reexport using StatisticalRethinking`
-  and adds only the ROS data and the few ROS-specific functions. The shared
-  code is already byte-identical in the two sets (section 1.3), so this keeps
-  one copy instead of two. The cost: the ROS projects depend on a package
-  named after another book, see its `sr_datadir` and DAG functions, and wait
-  for its registration. The standalone alternative is described at the end of
-  section 2.1.
+* **R1 (revised).** RegressionAndOtherStories.jl v2 does not depend on
+  StatisticalRethinking.jl: it holds its own copy of the functions the ROS
+  notebooks use (section 2.1). First decided the other way (`@reexport using
+  StatisticalRethinking`, one copy of the shared code); reversed because changes
+  made for the Statistical Rethinking projects would then require rechecking
+  all ROS notebooks.
 * **R2.** RegressionAndOtherStoriesCmdStanPlutoSupport stays, as a thin
   wrapper that re-exports RegressionAndOtherStories.jl and CmdStan.
   This is the same as StatisticalRethinking's D2.
@@ -337,32 +346,34 @@ Each step leaves all three notebook projects running.
   RegressionAndOtherStories.jl v2 ships only those (66 MB instead of 151 MB).
   Keeping the raw files as well would make every install download them.
 * **R4.** The `nested` keyword, used by three ARM notebooks, goes into
-  StatisticalRethinking.jl v6's `posterior_df(::StanResult)`, so the CmdStan
-  support package needs no method of its own.
+  RegressionAndOtherStories.jl's `posterior_df(::StanResult)`, so the CmdStan
+  support package needs no method of its own. (StatisticalRethinking.jl's `v6`
+  branch has it too.)
 * **R5.** Unused functions are removed: `lin`, `errorbars_mean`,
   `errorbars_draws`, `zscore_transform`, `nested_column_to_array`, `ros_path`,
   `ros_data`, `armm_datadir`, `ROS`, and in DHMC/Turing `Regression`,
   `OrderedVector`, `quap_summary`, `draws_array`, `pointwise_loglik`.
-  Functions that come with StatisticalRethinking.jl v6 (`hpdi`, `PI`, DAG
-  functions, …) stay available through it.
-* **R6.** The DHMC and Turing support packages change only after
-  StatisticalRethinking.jl v6 is registered (which itself waits for the
-  Turing registration, its D5). Their registration waits for this plan.
+  Of the StatisticalRethinking.jl v6 functions, those no ROS notebook uses
+  (`hpdi`, `PI`, `simulate`, `compare_models`, `pairplot`, `plot_model_coef`,
+  the DAG functions, …) are not copied.
+* **R6.** The DHMC and Turing support packages are registered only after
+  RegressionAndOtherStories.jl v2; with R1 revised they no longer wait for
+  StatisticalRethinking.jl v6.
 
 ## 6. Implementation notes
 
-The work so far, on local branches that are not merged or pushed:
+The work so far, on branches that are pushed but not merged:
 
 | Repository | Branch | Commit | Result |
 |---|---|---|---|
-| StatisticalRethinking.jl | `v6` | `d68178b5` | `posterior_df(::StanResult; nested = true)` (R4); its tests pass |
-| RegressionAndOtherStories.jl | `v2` | `3e3615d` | v2.0.0: re-exports StatisticalRethinking.jl, adds the data, `ros_datadir`, `arm_datadir`, `jitter`; 76 tests pass |
-| RegressionAndOtherStoriesCmdStanPlutoSupport | `v0.3` | `0f2297e` | v0.3.0, a thin wrapper; 17 tests pass |
-| RegressionAndOtherStoriesDHMCPlutoSupport | `v0.2` | `bf2d13b` | v0.2.0, the DynamicHMC code only; 50 tests pass |
-| RegressionAndOtherStoriesTuringPlutoSupport | `v0.2` | `84bc551` | v0.2.0, the Turing code only; 49 tests pass |
-| RegressionAndOtherStoriesCmdStanPluto | `v0.3` | `e5fd499` | all 46 notebooks run |
-| RegressionAndOtherStoriesDHMCPluto | `v0.2` | `93b10d7` | all 37 notebooks run with `ROS_STAN=true`, `ROS_SLOW=true` |
-| RegressionAndOtherStoriesTuringPluto | `v0.2` | `484ce20` | the same |
+| StatisticalRethinking.jl | `v6` | `d68178b5` | `posterior_df(::StanResult; nested = true)`; not needed by ROS any more, harmless |
+| RegressionAndOtherStories.jl | `v2` | `d85af67` | v2.0.0: the data, `ros_datadir`, `arm_datadir`, `jitter` and its own copy of the shared functions; 130 tests pass |
+| RegressionAndOtherStoriesCmdStanPlutoSupport | `v0.3` | `48f6e76` | v0.3.0, a thin wrapper; 17 tests pass |
+| RegressionAndOtherStoriesDHMCPlutoSupport | `v0.2` | `d0db3af` | v0.2.0, the DynamicHMC code only; 48 tests pass |
+| RegressionAndOtherStoriesTuringPlutoSupport | `v0.2` | `7f93497` | v0.2.0, the Turing code only; 48 tests pass |
+| RegressionAndOtherStoriesCmdStanPluto | `v0.3` | `e5fd499` | all 46 notebooks run against the self-contained v2 |
+| RegressionAndOtherStoriesDHMCPluto | `v0.2` | `c14284f` | all 37 notebooks run with `ROS_STAN=true`, `ROS_SLOW=true` |
+| RegressionAndOtherStoriesTuringPluto | `v0.2` | `53c51fa` | the same |
 
 Choices made while implementing:
 
@@ -379,14 +390,16 @@ Choices made while implementing:
   them before (CategoricalArrays, Dates, DataStructures, NamedTupleTools,
   OrderedCollections, DelimitedFiles, Unicode, and MetaGraphs for CmdStan), so
   the notebooks' `using` cells need no change.
-* Only the RegressionAndOtherStories.jl data, scripts and code are on its `v2`
-  branch; its README is still the v1 one (step 7).
+* The DHMC and Turing support tests used `Howell1.csv` from
+  StatisticalRethinking.jl for their quadratic-approximation checks; they now
+  use the hibbs data, checked against least squares.
 * The notebook runs check that every cell executes. A recheck of the Stan
   comparisons of notebooks 09 and 15.02 in both projects gave largest |z| values
   of 0.068 (DynamicHMC) and 0.067 (Turing). These differ from the values in the
   projects' `docs/Todo.md`, as reruns did before this change: the sampler code
   is unchanged, and the Stan side of each comparison is a new fit on each run.
-* The support packages' and the DHMC and Turing projects' CI check out
-  RegressionAndOtherStories.jl (`v2`) and StatisticalRethinking.jl (`v6`) next to
-  them, so these branches need to be pushed before that CI can run.
-
+* Until RegressionAndOtherStories.jl v2 is registered, the support packages'
+  and the DHMC and Turing projects' CI check out its `v2` branch next to them.
+* RegressionAndOtherStories.jl's tests also pass with the lowest version of
+  every dependency that `[compat]` allows, on Julia 1.11; the Downgrade workflow
+  keeps checking that. A Documentation workflow builds and deploys the docs.
