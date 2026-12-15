@@ -22,9 +22,15 @@ jobs:
       - uses: julia-actions/setup-julia@v2
         with:
           version: '1.11'
-      - uses: julia-actions/julia-downgrade-compat@v1
+      # Resolver.jl finds the minimal versions that satisfy all compat bounds,
+      # dependencies and weak dependencies (the extensions) included
+      - uses: julia-actions/julia-downgrade-compat@v2
         with:
-          skip: LinearAlgebra,Random,Statistics,Test
+          mode: alldeps
+          julia_version: '1.11'
       - uses: julia-actions/cache@v2
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
+        with:
+          allow_reresolve: false
+          force_latest_compatible_version: false
