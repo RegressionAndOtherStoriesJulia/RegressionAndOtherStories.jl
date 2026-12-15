@@ -1,4 +1,5 @@
 using RegressionAndOtherStories
+include("ros_examples.jl")
 
 hdi = CSV.read(ros_data("HDI", "hdi.dat"), DataFrame; delim=" ")
 f = open(ros_datadir("HDI", "hdi.csv"), "w")

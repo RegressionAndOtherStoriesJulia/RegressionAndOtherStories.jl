@@ -1,4 +1,5 @@
 using RegressionAndOtherStories
+include("ros_examples.jl")
 
 helicopters = CSV.read(ros_data("Helicopters", "helicopters.txt"),
     DataFrame; delim=" ")

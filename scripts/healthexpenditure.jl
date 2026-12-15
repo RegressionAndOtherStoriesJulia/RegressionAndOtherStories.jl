@@ -1,29 +1,31 @@
+# Create data/ROS/HealthExpenditure/healthdata.csv from the OECD tables in
+# ROS-Examples (needs ENV["JULIA_ROS_HOME"]), as HealthExpenditure/data/healthexpenditure_setup.R
+# in ROS-Examples does: for each of the 30 countries, the most recent value from 1960-2007.
+
 using RegressionAndOtherStories
+include("ros_examples.jl")
 
-expend = CSV.read(ros_data("HealthExpenditure", "healthexpenditure.csv"),
-    DataFrame)
-
-life = CSV.read(ros_data("HealthExpenditure", "lifeexpectancy.csv"),
-    DataFrame)
-
-function fmax(a)
-    maximum(filter(x ->!ismissing(x) .&& typeof(x) <: Number, a))
+function read_page(file)
+    df = CSV.read(file, DataFrame; header=4, limit=30, types=String)
+    years = intersect(string.(1960:2007), names(df))
+    values = [something.(tryparse.(Float64, coalesce.(Vector(row[years]), "")), missing)
+        for row in eachrow(df)]
+    recent = [all(ismissing, v) ? missing : v[findlast(!ismissing, v)] for v in values]
+    (countries = String.(df[:, 1]), recent = recent)
 end
 
-country = Vector(expend[4:33, 1])
-country[5] = "Czech"
-country[20] = "N.Zealand"
-country[29] = "UK"
-country[30] = "USA"
+expend = read_page(ros_data("HealthExpenditure", "healthexpenditure.csv"))
+life = read_page(ros_data("HealthExpenditure", "lifeexpectancy.csv"))
+@assert expend.countries == life.countries
 
-spending = [fmax(x) for x in [Vector(expend[i, 2:end]) for i in 4:33]]
-lifespan = [fmax(x) for x in [Vector(life[i, 2:end]) for i in 4:33]]
+short_names = Dict("Czech Republic" => "Czech", "New Zealand" => "N.Zealand",
+    "Slovak Republic" => "Slovakia", "United Kingdom" => "UK", "United States" => "USA")
 
 df = DataFrame(
-        country = country,
-        spending = spending,
-        lifespan = lifespan
-    )
+    country = [get(short_names, c, c) for c in expend.countries],
+    spending = Int.(expend.recent),
+    lifespan = life.recent
+)
 
 df |> display
 

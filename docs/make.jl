@@ -12,6 +12,6 @@ makedocs(
 )
 
 deploydocs(
-    repo = "github.com/goedman/RegressionAndOtherStories.jl.git",
+    repo = "github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl.git",
     push_preview = true
 )

@@ -1,4 +1,5 @@
 using RegressionAndOtherStories
+include("ros_examples.jl")
 
 hibbs = CSV.read(ros_data("ElectionsEconomy", "hibbs.dat"),
     DataFrame; delim=" ")

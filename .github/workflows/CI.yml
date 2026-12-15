@@ -4,49 +4,35 @@ on:
   push:
     branches:
       - main
+      - v2
   pull_request:
-
-env:
-  JULIA_CMDSTAN_HOME: "/home/runner/cmdstan-2.35.0/"
+  workflow_dispatch:
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.version == 'nightly' }}
+    name: Julia ${{ matrix.version }}
+    runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         version:
+          - '1.11'
           - '1'
-        os:
-          - ubuntu-latest
-        arch:
-          - x64
     steps:
-      - name: Install CmdStan (the tests fit a Stan model with StanSample.jl)
-        run: |
-          cd ~
-          wget https://github.com/stan-dev/cmdstan/releases/download/v2.35.0/cmdstan-2.35.0.tar.gz
-          tar -xzpf cmdstan-2.35.0.tar.gz
-          make -C $JULIA_CMDSTAN_HOME build
+      # Until StatisticalRethinking.jl v6 is registered, Project.toml finds it
+      # next to this package through [sources]: check out both side by side.
       - uses: actions/checkout@v4
+        with:
+          path: RegressionAndOtherStories
+      - uses: actions/checkout@v4
+        with:
+          repository: StatisticalRethinkingJulia/StatisticalRethinking.jl
+          ref: v6
+          path: StatisticalRethinking
       - uses: julia-actions/setup-julia@v2
         with:
           version: ${{ matrix.version }}
-          arch: ${{ matrix.arch }}
       - uses: julia-actions/cache@v2
-      - uses: julia-actions/julia-buildpkg@v1
-      - uses: julia-actions/julia-runtest@v1
-      - uses: julia-actions/julia-processcoverage@v1
-        if: matrix.version == '1' && matrix.os == 'ubuntu-latest'
-      - uses: codecov/codecov-action@v5
-        if: matrix.version == '1' && matrix.os == 'ubuntu-latest'
-        with:
-          files: lcov.info
-          token: ${{ secrets.CODECOV_TOKEN }}
-          fail_ci_if_error: false
-      - uses: coverallsapp/github-action@v2
-        if: matrix.version == '1' && matrix.os == 'ubuntu-latest'
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          file: lcov.info
-          fail-on-error: false
+      - name: Run the tests
+        working-directory: RegressionAndOtherStories
+        run: julia --project=. -e 'using Pkg; Pkg.test()'
