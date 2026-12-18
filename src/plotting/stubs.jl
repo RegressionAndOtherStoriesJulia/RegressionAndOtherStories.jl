@@ -2,48 +2,30 @@
 # `using CairoMakie`) adds the methods.
 
 """
+    trankplot(df::DataFrame, param::AbstractString; bins = 40, n_draws = 1000, n_chains = 4, n_eff = 0)
 
-Create a trankplot.
+A trank plot of `param`: the histograms of the ranks of its draws, one line per
+chain. Chains that mix well give overlapping, flat lines.
 
-$(SIGNATURES)
+`df` holds the draws with the chains stacked (as `posterior_df` returns them);
+`n_draws` is the number of draws per chain, `n_chains` the number of chains, and
+`n_eff`, when positive, is shown in the title. The plot shows 4 chains, with 40
+bins (`bins` is not used yet). Returns a Makie `Figure`.
 
-## Positional arguments
-```julia
-* `df::DataFrame` # DataFrame holding the draws
-* `param::AbstractString` # Symbol to use
-```
-
-## Keyword arguments
-```julia
-* `bins = 40` # Number of bins
-* `n_draws = 1000` # Number of draws in df
-* `n_chains = 4` # Number of chains appended in df
-* `n_eff = 0` # Effective number of samples
-```
-
+Needs `using Makie` or `using CairoMakie`: the MakieExt extension adds the method.
 """
 function trankplot() end
 
 """
+    plot_chains(df::DataFrame, pars::Vector{Symbol}; no_of_chains = 4, no_of_draws = 1000, kwargs...)
 
-Plot the traces and densities of the chains.
+The trace and the density of each chain, for each parameter in `pars`.
 
-$(SIGNATURES)
+`df` holds the draws with the chains stacked (as `posterior_df` returns them),
+`no_of_draws` per chain. Other keyword arguments go to KernelDensity.jl's `kde`.
+Returns a Makie `Figure`.
 
-## Positional arguments
-```julia
-* `df::DataFrame` # DataFrame holding the draws
-* `pars::Vector{Symbol}` # Vector of Symbols or Strings to be included
-```
-
-## Keyword arguments
-```julia
-* `no_of_chains = 4` # Number of chains
-* 'no_of_draws = 1000' # Number of draws (after warmup) in each chain
-```
-
-KernelDensity.jl keyword arguments are passed on to `kde()`.
-
+Needs `using Makie` or `using CairoMakie`: the MakieExt extension adds the method.
 """
 function plot_chains() end
 
