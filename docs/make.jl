@@ -1,15 +1,29 @@
 using Documenter, RegressionAndOtherStories
 
+# Load the packages that activate RegressionAndOtherStories.jl's extensions, so the
+# docstrings of the extension methods are included as well.
+using CmdStan, CairoMakie
+
 makedocs(
-    modules = [RegressionAndOtherStories],
-    format = Documenter.HTML(; prettyurls = get(ENV, "CI", nothing) == "true"),
-    authors = "Rob J Goedman",
+    modules = [RegressionAndOtherStories; [Base.get_extension(RegressionAndOtherStories, e)
+        for e in (:CmdStanExt, :MakieExt)]],
+    format = Documenter.HTML(; prettyurls = haskey(ENV, "GITHUB_ACTIONS"), edit_link = "main"),
+    authors = "Rob J Goedman and contributors.",
     sitename = "RegressionAndOtherStories.jl",
-    pages = ["Home" => "index.md"],
+    repo = Remotes.GitHub("RegressionAndOtherStoriesJulia", "RegressionAndOtherStories.jl"),
+    pages = [
+        "Home" => "index.md",
+        "Results per chapter" => "results.md",
+        "Open items per chapter" => "open_items.md",
+        "Acknowledgements" => "acknowledgements.md",
+        "References" => "references.md",
+        "Functions" => "functions.md",
+    ],
     checkdocs = :exports,
 )
 
 deploydocs(
     repo = "github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl.git",
+    devbranch = "main",
     push_preview = true,
 )
