@@ -1,6 +1,7 @@
 # RegressionAndOtherStories v2
 
 [![CI](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/actions/workflows/CI.yml)
+[![Coverage](https://codecov.io/gh/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl)
 [![Docs stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/stable)
 [![Docs dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev)
 ![Lifecycle](https://img.shields.io/badge/lifecycle-stable-green.svg)
