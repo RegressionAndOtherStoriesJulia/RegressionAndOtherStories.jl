@@ -56,6 +56,11 @@ To use them with a sampler, add that sampler's support package instead; it re-ex
 
 ## Versions
 
+### Version 2.0.1
+
+1. Documentation: the [docs site](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/stable/) has the projects, results and open items per chapter, references and the function reference, including the methods of the CmdStan and Makie extensions; the README is a summary.
+2. `trankplot` and `plot_chains` have docstrings with their arguments.
+
 ### Version 2.0.0
 
 1. RegressionAndOtherStories.jl becomes the shared base of the three support packages: it holds the datasets the notebooks read (from the CmdStan support package, with the scripts that made them from ROS-Examples) and the functions the notebooks share. It no longer depends on other packages of the ROS or Statistical Rethinking sets.
