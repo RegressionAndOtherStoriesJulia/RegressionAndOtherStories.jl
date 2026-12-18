@@ -33,6 +33,8 @@ The [documentation](https://regressionandotherstoriesjulia.github.io/RegressionA
 * [Open items per chapter](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/open_items/): where the CmdStan notebooks still differ from the book;
 * [Functions](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/functions/): the reference of RegressionAndOtherStories.jl's functions.
 
+Each support package has its own documentation, with its contents, an example and the reference of its functions: [CmdStan](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/), [DynamicHMC](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesDHMCPlutoSupport.jl/dev/) and [Turing](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesTuringPlutoSupport.jl/dev/).
+
 ## Running the notebooks
 
 Each project is a Julia environment with chapter-by-chapter Pluto notebooks. Installing a project pulls in both RegressionAndOtherStories.jl and the support package for its sampler; you do not add them yourself. The projects run on Julia 1.11 or later. Clone a project into `~/.julia/dev` (the notebooks activate the environment at that path) and follow its README; [Running the notebooks](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/#Running-the-notebooks) shows the steps.

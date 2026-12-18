@@ -47,6 +47,8 @@ Each support package re-exports RegressionAndOtherStories.jl, so a notebook need
 
 The DHMC and Turing packages also have `compare_with_stan`, which runs the Stan version of a model next to its translation once CmdStan.jl is loaded.
 
+Each support package has its own documentation, with its contents, an example and the reference of its functions: [CmdStan](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/), [DynamicHMC](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesDHMCPlutoSupport.jl/dev/) and [Turing](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesTuringPlutoSupport.jl/dev/).
+
 So the organization has three layers: RegressionAndOtherStories.jl (datasets, shared functions, extensions), the three support packages (one per sampler), and the notebook projects.
 
 ## Running the notebooks
