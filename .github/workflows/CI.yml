@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+    tags: ['*']
   pull_request:
   workflow_dispatch:
 
@@ -40,3 +41,28 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: ${{ github.repository }} # needed with the organization's upload token
           fail_ci_if_error: false
+
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    # Pushes the built site to gh-pages (dev from main, a version folder from each tag,
+    # a preview from each pull request in this repo).
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1'
+      - uses: julia-actions/cache@v3
+      - name: Install the documentation dependencies
+        run: julia --project=docs -e 'using Pkg; Pkg.instantiate()'
+      - name: Build and deploy
+        run: julia --project=docs docs/make.jl
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Needed for the builds of the release tags that TagBot creates
+          DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}

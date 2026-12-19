@@ -11,3 +11,4 @@ RegressionAndOtherStories = {path = ".."}
 CairoMakie = "0.13, 0.14, 0.15"
 CmdStan = "7"
 Documenter = "1"
+RegressionAndOtherStories = "2"
