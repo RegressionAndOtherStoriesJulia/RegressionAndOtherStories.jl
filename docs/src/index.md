@@ -92,4 +92,4 @@ To use them with a sampler, add that sampler's support package instead; it re-ex
 
 ## License
 
-The code in this package is released under the [MIT License](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/blob/main/LICENSE.md). The data files in `data/` come from [ROS-Examples](https://github.com/avehtari/ROS-Examples) and the examples of Gelman and Hill's ARM book, and remain under the terms of their original sources.
+The code in this package is released under the [MIT License](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/blob/main/LICENSE.md). The data files in `data/` come from [ROS-Examples](https://github.com/avehtari/ROS-Examples) and the examples of Gelman and Hill's ARM book, and remain under the terms of their original sources; [data/README.md](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/blob/main/data/README.md) names the sources, as far as they are known.
