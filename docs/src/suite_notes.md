@@ -10,7 +10,7 @@ The ROS packages and notebook projects form one of three *book suites*, with Sta
 | `BASE` | [RegressionAndOtherStories.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl) |
 | `SUPPORT` | RegressionAndOtherStories**X**PlutoSupport.jl: [CmdStan](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl), [DHMC](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPlutoSupport.jl), [Turing](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesTuringPlutoSupport.jl) |
 | `NB` | RegressionAndOtherStories**X**Pluto.jl: [CmdStan](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl), [DHMC](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPluto.jl), [Turing](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesTuringPluto.jl) |
-| prefix of the test variables (`SRP_`) | `ROS_`: `ROS_NOTEBOOKS`, `ROS_NTASKS`, `ROS_TIMEOUT`, `ROS_STAN`, see [Testing the notebooks](testing.md) |
+| prefix of the test variables (`SRP_`) | `ROS_`: `ROS_NOTEBOOKS`, `ROS_NTASKS`, `ROS_TIMEOUT`, `ROS_STAN`, and `ROS_SLOW` (see below and [Testing the notebooks](testing.md)) |
 | notebook folder (`notebooks/SR2/`) | `notebooks/ROS/`; the CmdStan project also has `notebooks/ARM/` |
 | path of the datasets (`sr_datadir`) | `ros_datadir`, and `arm_datadir` for the ARM datasets |
 | default branch | `main` in all seven repositories |
@@ -24,7 +24,7 @@ Each repository works on a version branch (`v2` in the base package, `v0.3` in t
 * **One model for many fits.** From chapter 10 on, one Stan program often serves many fits, as rstanarm's `stan_glm` does: a linear or logistic regression with a matrix of predictors. The DHMC and Turing notebooks then write out one general model below that Stan program, and use it for each fit, as the guidelines allow.
 * **A mode instead of a posterior.** Appendix A finds a maximum with an optimizer, so its DHMC and Turing versions are compared with Stan's optimizer instead of with `compare_posteriors`.
 * **Slow notebooks.** The DHMC and Turing projects list their slow notebooks (now 17.02, missing-data imputation) in `test/slow_notebooks.txt`. An extra variable, `ROS_SLOW`, decides whether a run includes them; the weekly run does, and a run started by hand does when its `slow` box is checked.
-* **Downgrade workflow.** The base package also has `Downgrade.yml`, which tests it with the lowest versions its compat entries allow.
+* **Downgrade workflow.** All four packages also have `Downgrade.yml`, which tests them with the lowest versions their compat entries allow.
 * **Name of the key.** The support packages' deploy key and secret are called `COMPATHELPER_PRIV`, not `DOCUMENTER_KEY`. They do the same job; only the name differs. The base package uses `DOCUMENTER_KEY`.
 
 ## Changing this page
