@@ -1,5 +1,12 @@
 # RegressionAndOtherStories.jl: versions
 
+## Version 2.0.2
+
+1. Documentation: a page on testing the notebooks (the `ROS_` variables and the comparison with Stan); Results per chapter in the format of StatisticalRethinking.jl, with models, largest |z| and timings per chapter for DynamicHMC and Turing, from a fresh run of all notebooks; the per-chapter differences from the book on the Open items page.
+2. `results/`: the results of every model and the scripts that produced them.
+3. `data/README.md`: the contents, original sources and license of the datasets.
+4. The version history moved from the README to NEWS.md. No changes to the code.
+
 ## Version 2.0.1
 
 1. Documentation: the [docs site](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/stable/) has the projects, results and open items per chapter, references and the function reference, including the methods of the CmdStan and Makie extensions; the README is a summary.
