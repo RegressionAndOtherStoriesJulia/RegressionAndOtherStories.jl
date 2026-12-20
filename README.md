@@ -35,7 +35,7 @@ The [documentation](https://regressionandotherstoriesjulia.github.io/RegressionA
 * [Testing the notebooks](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/testing/): the test script of the notebook projects and its `ROS_...` variables, with examples;
 * [Functions](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/functions/): the reference of RegressionAndOtherStories.jl's functions.
 
-How the packages and notebook projects of a book are put together is described, for maintainers, in the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl.
+How the packages and notebook projects of a book are put together is described, for maintainers, in the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl. [Suite notes](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/suite_notes/) gives the ROS names for them, and the places where ROS deliberately differs.
 
 Each support package has its own documentation, with its contents, an example and the reference of its functions: [CmdStan](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/), [DynamicHMC](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesDHMCPlutoSupport.jl/dev/) and [Turing](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesTuringPlutoSupport.jl/dev/).
 
