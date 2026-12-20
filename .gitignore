@@ -7,3 +7,7 @@ Manifest.toml
 
 # macOS Finder files
 .DS_Store
+
+# Notebook run logs (results/)
+results/*/*.log
+results/*/progress.txt

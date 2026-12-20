@@ -1,0 +1,3 @@
+model,turing_s,stan_s,stan_chains_s,stan_compile_s
+fit_incentives,1.9354255199432373,0.641389625,0.312,0.443939125
+fit_post_2,1.710846185684204,0.7366135,2.177,0.011217041

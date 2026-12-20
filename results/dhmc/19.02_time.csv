@@ -1,0 +1,3 @@
+model,dhmc_s,stan_s,stan_chains_s,stan_compile_s
+fit_incentives,0.30187658500000003,0.608501792,0.293,0.434667625
+fit_post_2,1.783393209,0.723118417,2.178,0.011177792
