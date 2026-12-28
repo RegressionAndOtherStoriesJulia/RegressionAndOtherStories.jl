@@ -9,8 +9,8 @@ Each project loads its support package (RegressionAndOtherStoriesCmdStanPlutoSup
 RegressionAndOtherStoriesDHMCPlutoSupport or RegressionAndOtherStoriesTuringPlutoSupport),
 which re-exports this package and adds the code for its sampler.
 
-It holds the ROS and ARM datasets (`ros_datadir`, `arm_datadir`) and the
-functions the notebooks share (`posterior_df`, `model_summary`, `link`, `lppd`,
+It holds the ROS datasets (`ros_datadir`) and the functions the notebooks
+share (`posterior_df`, `model_summary`, `link`, `lppd`,
 `psisloo`, …). The methods for CmdStan.jl results and the plotting functions
 live in package extensions and become available once CmdStan or Makie/CairoMakie
 is loaded.
@@ -45,19 +45,6 @@ hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
 ```
 """
 ros_datadir(parts...) = normpath(joinpath(@__DIR__, "..", "data", "ROS", parts...))
-
-"""
-    arm_datadir(parts...)
-
-Path to a dataset of Gelman and Hill's *Data Analysis Using Regression and
-Multilevel/Hierarchical Models* (ARM) shipped with this package.
-
-### Example
-```julia
-radon = CSV.read(arm_datadir("radon", "radon.csv"), DataFrame)
-```
-"""
-arm_datadir(parts...) = normpath(joinpath(@__DIR__, "..", "data", "ARM", parts...))
 
 """
     jitter(x, j = 0.5)
@@ -96,7 +83,6 @@ end
 
 export
     ros_datadir,
-    arm_datadir,
     jitter,
     default_figure_resolution,
     logistic,

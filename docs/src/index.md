@@ -2,10 +2,10 @@
 
 [Regression and Other Stories](https://avehtari.github.io/ROS-Examples/) (ROS) by Andrew Gelman, Jennifer Hill and Aki Vehtari teaches applied regression through worked examples, with R code (rstanarm, brms) and data in [ROS-Examples](https://github.com/avehtari/ROS-Examples). The [RegressionAndOtherStoriesJulia](https://github.com/RegressionAndOtherStoriesJulia) organization offers three Julia projects that work through those examples, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
-RegressionAndOtherStories.jl is the shared base of these projects. It holds the ROS and ARM datasets the notebooks read (`ros_datadir`, `arm_datadir`) and the functions the notebooks share. Each project has a support package that re-exports RegressionAndOtherStories.jl and adds only the code for its own sampler.
+RegressionAndOtherStories.jl is the shared base of these projects. It holds the ROS datasets the notebooks read (`ros_datadir`) and the functions the notebooks share. Each project has a support package that re-exports RegressionAndOtherStories.jl and adds only the code for its own sampler.
 
 !!! note
-    v2 is breaking. The v0.19 support functions that v1 still contained, and the raw ROS-Examples and ARM files no notebook reads, are gone; [docs/v2_plan.md](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/blob/main/docs/v2_plan.md) lists what was removed and why. RegressionAndOtherStories.jl does not depend on StatisticalRethinking.jl: the functions started there, but ROS keeps its own copy, so changes made for the Statistical Rethinking projects don't affect the ROS notebooks.
+    v3 removes `arm_datadir` and the datasets of Gelman and Hill's ARM book, which are now in [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl). v2 was breaking too: the v0.19 support functions that v1 still contained, and the raw ROS-Examples and ARM files no notebook reads, are gone; [docs/v2_plan.md](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/blob/main/docs/v2_plan.md) lists what was removed and why. RegressionAndOtherStories.jl does not depend on StatisticalRethinking.jl: the functions started there, but ROS keeps its own copy, so changes made for the Statistical Rethinking projects don't affect the ROS notebooks.
 
 ## The projects
 
@@ -15,7 +15,7 @@ RegressionAndOtherStories.jl is the shared base of these projects. It holds the 
 | [RegressionAndOtherStoriesDHMCPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPluto.jl) | [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [RegressionAndOtherStoriesDHMCPlutoSupport.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPlutoSupport.jl) |
 | [RegressionAndOtherStoriesTuringPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesTuringPluto.jl) | [Turing.jl](https://github.com/TuringLang/Turing.jl) | [RegressionAndOtherStoriesTuringPlutoSupport.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesTuringPlutoSupport.jl) |
 
-**RegressionAndOtherStoriesCmdStanPluto** is the reference project. Its models are Stan programs with the priors of the book's rstanarm (`stan_glm`, `stan_polr`, …) and brms calls, so their results can be compared with the book's output. Where the book fits with maximum likelihood (`glm`, `lm`), the notebooks use GLM.jl. Its 36 ROS notebooks cover chapters 1 to 22 and appendix A, plus the health expenditure example, and were checked against the book: its examples, figures and numbers. It also has notebooks for a few chapters of Gelman and Hill's *Data Analysis Using Regression and Multilevel/Hierarchical Models* (ARM).
+**RegressionAndOtherStoriesCmdStanPluto** is the reference project. Its models are Stan programs with the priors of the book's rstanarm (`stan_glm`, `stan_polr`, …) and brms calls, so their results can be compared with the book's output. Where the book fits with maximum likelihood (`glm`, `lm`), the notebooks use GLM.jl. Its 36 ROS notebooks cover chapters 1 to 22 and appendix A, plus the health expenditure example, and were checked against the book: its examples, figures and numbers.
 
 **RegressionAndOtherStoriesDHMCPluto** translates the Stan models of the CmdStan notebooks into plain Julia log densities, sampled with DynamicHMC.jl's NUTS.
 
@@ -37,7 +37,7 @@ All three run on Julia 1.11 or later.
 
 ## The support packages
 
-RegressionAndOtherStories.jl v2 holds the datasets the notebooks read, with the scripts that made them from ROS-Examples, and the functions all three projects use: `link`, `model_summary`, `summary_value`, `compare_posteriors`, `lppd`, `psisloo`, `waic`, the Stan-style `*_lpmf` functions, `notebook_layout` and `getellipsepoints` (see [Functions](@ref)). Package extensions add `trankplot` and `plot_chains` (with Makie) and, with CmdStan.jl loaded, `posterior_df` (with `nested = true` for one column per program variable), `fit_summary`, `distr` and `loglik` for Stan results.
+RegressionAndOtherStories.jl v3 holds the datasets the notebooks read, with the scripts that made them from ROS-Examples, and the functions all three projects use: `link`, `model_summary`, `summary_value`, `compare_posteriors`, `lppd`, `psisloo`, `waic`, the Stan-style `*_lpmf` functions, `notebook_layout` and `getellipsepoints` (see [Functions](@ref)). Package extensions add `trankplot` and `plot_chains` (with Makie) and, with CmdStan.jl loaded, `posterior_df` (with `nested = true` for one column per program variable), `fit_summary`, `distr` and `loglik` for Stan results.
 
 Each support package re-exports RegressionAndOtherStories.jl, so a notebook needs one `using` line, and adds what is unique to its sampler:
 
@@ -92,4 +92,4 @@ To use them with a sampler, add that sampler's support package instead; it re-ex
 
 ## License
 
-The code in this package is released under the [MIT License](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/blob/main/LICENSE.md). The data files in `data/` come from [ROS-Examples](https://github.com/avehtari/ROS-Examples) and the examples of Gelman and Hill's ARM book, and remain under the terms of their original sources; [data/README.md](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/blob/main/data/README.md) names the sources, as far as they are known.
+The code in this package is released under the [MIT License](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/blob/main/LICENSE.md). The data files in `data/` come from [ROS-Examples](https://github.com/avehtari/ROS-Examples) and remain under the terms of their original sources; [data/README.md](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/blob/main/data/README.md) names the sources, as far as they are known.

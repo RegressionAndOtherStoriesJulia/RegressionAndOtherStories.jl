@@ -63,12 +63,6 @@ Chapters 4, 5 and 13:
 $ ROS_NOTEBOOKS="ROS/04,ROS/05,ROS/13" julia --project=. test/runtests.jl
 ```
 
-Only the notebooks of Gelman and Hill's ARM book (CmdStan project):
-
-```
-$ ROS_NOTEBOOKS="ARM/" julia --project=. test/runtests.jl
-```
-
 Include the folder, as in `ROS/14`: the text `14` alone matches any path with 14 in it. If no notebook matches, the script stops with an error. A text in a list that matches nothing is not reported as long as another one does match, so check the number of notebooks on the first line.
 
 ### ROS\_NTASKS: notebooks at the same time
