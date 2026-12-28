@@ -5,15 +5,15 @@ using Test
 @testset "RegressionAndOtherStories" begin
     @testset "data" begin
         @test isfile(ros_datadir("ElectionsEconomy", "hibbs.csv"))
-        @test isfile(arm_datadir("radon", "radon.csv"))
+        @test !isdefined(RegressionAndOtherStories, :arm_datadir)   # removed in 3.0.0
         hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
         @test nrow(hibbs) == 16
         @test names(hibbs) == ["year", "growth", "vote", "inc_party_candidate", "other_candidate"]
 
         # Every csv file in data/ reads
-        for dir in (ros_datadir(), arm_datadir()), (root, _, files) in walkdir(dir), f in files
+        for (root, _, files) in walkdir(ros_datadir()), f in files
             endswith(f, ".csv") || continue
-            @testset "$(relpath(joinpath(root, f), dirname(dir)))" begin
+            @testset "$(relpath(joinpath(root, f), dirname(ros_datadir())))" begin
                 @test nrow(CSV.read(joinpath(root, f), DataFrame)) > 0
             end
         end

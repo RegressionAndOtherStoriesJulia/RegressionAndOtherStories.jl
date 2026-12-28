@@ -2,13 +2,12 @@
 
 The datasets of the Regression and Other Stories notebook projects
 (RegressionAndOtherStoriesCmdStanPluto, RegressionAndOtherStoriesDHMCPluto and
-RegressionAndOtherStoriesTuringPluto), in two folders. Read them with `ros_datadir` and
-`arm_datadir`:
+RegressionAndOtherStoriesTuringPluto). Read them with
+`ros_datadir`:
 
 ```julia
 using RegressionAndOtherStories
 hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
-radon = CSV.read(arm_datadir("radon", "radon.csv"), DataFrame)
 ```
 
 Missing values are written as `NA` in some files; read those with `missingstring = "NA"`.
@@ -68,22 +67,6 @@ means that the files checked there name no source; the book itself may.
 
 The conversion scripts need a copy of ROS-Examples; `scripts/ros_examples.jl` says how to
 point to it.
-
-## ARM
-
-The data of Gelman and Hill, *Data Analysis Using Regression and Multilevel/Hierarchical
-Models* (2007). Only the ARM notebooks of the CmdStan project read them; the column gives the
-chapter. There are no scripts for these files.
-
-| File | Contents | Notebooks |
-|---|---|---|
-| `Death/polls.csv` | Same file as `ROS/Death/polls.csv` | 02 |
-| `KidIQ/kidiq.csv` | Same file as `ROS/KidIQ/kidiq.csv` | 03 |
-| `earnings/heights.csv` | Earnings and height of 2029 respondents | 04 |
-| `nes/nes.csv` | Same file as `ROS/NES/nes.csv` | 05 |
-| `radon/radon.csv` | 12,777 measurements of radon in U.S. houses | 12, 13 |
-| `radon/cty.csv` | Uranium and location of U.S. counties | 12, 13 |
-| `wells/wells.csv` | The 3020 households of `ROS/Arsenic/wells.csv`, in another layout | 05 |
 
 ## License
 

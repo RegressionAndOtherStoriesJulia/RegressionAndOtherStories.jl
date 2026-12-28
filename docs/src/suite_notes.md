@@ -11,15 +11,14 @@ The ROS packages and notebook projects form one of three *book suites*, with Sta
 | `SUPPORT` | RegressionAndOtherStories**X**PlutoSupport.jl: [CmdStan](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl), [DHMC](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPlutoSupport.jl), [Turing](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesTuringPlutoSupport.jl) |
 | `NB` | RegressionAndOtherStories**X**Pluto.jl: [CmdStan](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl), [DHMC](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPluto.jl), [Turing](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesTuringPluto.jl) |
 | prefix of the test variables (`SRP_`) | `ROS_`: `ROS_NOTEBOOKS`, `ROS_NTASKS`, `ROS_TIMEOUT`, `ROS_STAN`, and `ROS_SLOW` (see below and [Testing the notebooks](testing.md)) |
-| notebook folder (`notebooks/SR2/`) | `notebooks/ROS/`; the CmdStan project also has `notebooks/ARM/` |
-| path of the datasets (`sr_datadir`) | `ros_datadir`, and `arm_datadir` for the ARM datasets |
+| notebook folder (`notebooks/SR2/`) | `notebooks/ROS/` |
+| path of the datasets (`sr_datadir`) | `ros_datadir` |
 | default branch | `main` in all seven repositories |
 
 Each repository works on a version branch (`v2` in the base package, `v0.3` in the CmdStan projects, `v0.2` in the DHMC and Turing projects) that is pushed to both itself and `main`.
 
 ## Where ROS differs
 
-* **Two books.** Besides *Regression and Other Stories*, the CmdStan project has notebooks for *Data Analysis Using Regression and Multilevel/Hierarchical Models* (ARM), in `notebooks/ARM/`. They are not translated for DynamicHMC and Turing, and not yet checked against the ARM book; chapter 1 is a placeholder and chapters 6 to 8 are templates. The base package holds the ARM datasets too.
 * **Checked against the book, not against R.** SR's CmdStan notebooks were compared with the book's R code, run box by box. ROS's were compared with the numbers and figures printed in the book, which fits its models with rstanarm and brms; the notebooks write those models out in Stan. So [Results per chapter](results.md) counts the open differences from the book per chapter, without SR's count of fixed items.
 * **One model for many fits.** From chapter 10 on, one Stan program often serves many fits, as rstanarm's `stan_glm` does: a linear or logistic regression with a matrix of predictors. The DHMC and Turing notebooks then write out one general model below that Stan program, and use it for each fit, as the guidelines allow.
 * **A mode instead of a posterior.** Appendix A finds a maximum with an optimizer, so its DHMC and Turing versions are compared with Stan's optimizer instead of with `compare_posteriors`.

@@ -1,4 +1,4 @@
-# RegressionAndOtherStories v2
+# RegressionAndOtherStories v3
 
 [![CI](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/actions/workflows/CI.yml)
 [![Coverage](https://codecov.io/gh/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl)
@@ -12,9 +12,9 @@
 
 The RegressionAndOtherStoriesJulia organization offers Julia projects that work through those examples, chapter by chapter, in [Pluto](https://plutojl.org) notebooks. Each project has a support package with the functions its notebooks use.
 
-RegressionAndOtherStories.jl is the shared base of these projects: it holds the ROS and ARM datasets the notebooks read (`ros_datadir`, `arm_datadir`) and the functions the notebooks share (`posterior_df`, `model_summary`, `link`, `lppd`, `psisloo`, the plotting functions, …). Each project's support package re-exports it and adds the code for its sampler.
+RegressionAndOtherStories.jl is the shared base of these projects: it holds the ROS datasets the notebooks read (`ros_datadir`) and the functions the notebooks share (`posterior_df`, `model_summary`, `link`, `lppd`, `psisloo`, the plotting functions, …). Each project's support package re-exports it and adds the code for its sampler.
 
-> **Note:** v2 is breaking. The v0.19 support functions that v1 still contained (and the raw ROS-Examples and ARM files no notebook reads) are gone; `docs/v2_plan.md` lists what was removed and why.
+> **Note:** v3 removes `arm_datadir` and the datasets of the ARM book, which are now in [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl). v2 was breaking too: the v0.19 support functions that v1 still contained (and the raw ROS-Examples and ARM files no notebook reads) are gone; `docs/v2_plan.md` lists what was removed and why.
 
 ## The projects
 
@@ -64,7 +64,7 @@ To use them with a sampler, add that sampler's support package instead; it re-ex
 
 ## License
 
-The code in this package is released under the [MIT License](LICENSE.md). The data files in `data/` come from [ROS-Examples](https://github.com/avehtari/ROS-Examples) and the examples of Gelman and Hill's ARM book, and remain under the terms of their original sources; [data/README.md](data/README.md) names the sources, as far as they are known.
+The code in this package is released under the [MIT License](LICENSE.md). The data files in `data/` come from [ROS-Examples](https://github.com/avehtari/ROS-Examples) and remain under the terms of their original sources; [data/README.md](data/README.md) names the sources, as far as they are known.
 
 ## Acknowledgements
 

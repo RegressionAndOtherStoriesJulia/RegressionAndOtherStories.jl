@@ -1,5 +1,9 @@
 # RegressionAndOtherStories.jl: versions
 
+## Version 3.0.0
+
+1. Breaking: `arm_datadir` and the datasets of Gelman and Hill's *Data Analysis Using Regression and Multilevel/Hierarchical Models* (`data/ARM/`) are removed. The notebooks for that book, which were the only ones to read them, are now in the [ARMModelingJulia](https://github.com/ARMModelingJulia) projects; [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl) has the same files and its own `arm_datadir`. Nothing else changed.
+
 ## Version 2.0.2
 
 1. Documentation: a page on testing the notebooks (the `ROS_` variables and the comparison with Stan); Results per chapter in the format of StatisticalRethinking.jl, with models, largest |z| and timings per chapter for DynamicHMC and Turing, from a fresh run of all notebooks; the per-chapter differences from the book on the Open items page.

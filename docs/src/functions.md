@@ -10,7 +10,6 @@ RegressionAndOtherStories
 
 ```@docs
 ros_datadir
-arm_datadir
 ```
 
 ## Posteriors and summaries
