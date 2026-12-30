@@ -1,6 +1,6 @@
 # Functions
 
-The datasets and shared functions of RegressionAndOtherStories.jl. The support packages re-export them.
+The datasets and shared functions of RegressionAndOtherStories.jl.
 
 ```@docs
 RegressionAndOtherStories
@@ -14,7 +14,7 @@ ros_datadir
 
 ## Posteriors and summaries
 
-The methods for CmdStan.jl results are loaded with `using CmdStan`.
+`posterior_df`, `fit_summary` and `distr` get their methods from the extension of each sampler; see [Using a sampler](@ref).
 
 ```@docs
 posterior_df
@@ -42,6 +42,43 @@ psisloo
 pk_qualify
 waic
 var2
+```
+
+## CmdStan.jl
+
+Implemented in the CmdStan extension (`using CmdStan`).
+
+```@docs
+compare_with_stan
+cmdstan_info
+```
+
+## DynamicHMC.jl
+
+Implemented in the DynamicHMC extension (`using DynamicHMC`).
+
+```@docs
+dhmc_sample
+DHMCResult
+dhmc_quap
+DHMCQuap
+dhmc_summary
+draws_array
+tree_summary
+dhmc_elapsed
+```
+
+## Turing.jl
+
+Implemented in the Turing extension (`using Turing, MCMCChains`). [`draws_array`](@ref) also works on `Chains`.
+
+```@docs
+turing_sample
+turing_quap
+TuringQuap
+turing_summary
+sampler_summary
+turing_elapsed
 ```
 
 ## Plotting and notebooks

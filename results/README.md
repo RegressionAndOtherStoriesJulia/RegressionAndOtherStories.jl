@@ -11,7 +11,7 @@ Per notebook (named by its number, e.g. `10.01`; `A` for appendix A):
 
 Notebooks without models have only `_nb.txt`.
 
-To run them again, with both projects and their support packages cloned in `~/.julia/dev`, and CmdStan.jl in an environment stacked on the load path (see [Testing the notebooks](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/testing/)):
+To run them again, with both projects cloned in `~/.julia/dev`, and CmdStan.jl in an environment stacked on the load path (see [Testing the notebooks](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/testing/)):
 
 ```
 ./runall.sh ~/.julia/dev/RegressionAndOtherStoriesDHMCPluto dhmc
