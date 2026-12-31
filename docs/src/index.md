@@ -2,12 +2,12 @@
 
 [Regression and Other Stories](https://avehtari.github.io/ROS-Examples/) (ROS) by Andrew Gelman, Jennifer Hill and Aki Vehtari teaches applied regression through worked examples, with R code (rstanarm, brms) and data in [ROS-Examples](https://github.com/avehtari/ROS-Examples). The [RegressionAndOtherStoriesJulia](https://github.com/RegressionAndOtherStoriesJulia) organization offers three Julia projects that work through those examples, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
-RegressionAndOtherStories.jl is the shared base of these projects. It holds the ROS datasets the notebooks read (`ros_datadir`) and the functions the notebooks share. The code for each sampler is a package extension, which loads with that sampler's package (see [Using a sampler](@ref)).
+RegressionAndOtherStories.jl is the shared base of these projects. It holds the ROS datasets the notebooks read (`ros_datadir`) and gives them their functions. Those come from [StatBookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl), which this suite shares with those of other books. The code for each sampler loads with that sampler's package (see [Using a sampler](@ref)).
 
 !!! note
     v4 takes in the code of the three support packages, which are no longer needed (see [Moving from the support packages](@ref)).
 
-    v3 removes `arm_datadir` and the datasets of Gelman and Hill's ARM book, which are now in [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl). v2 was breaking too: the v0.19 support functions that v1 still contained, and the raw ROS-Examples and ARM files no notebook reads, are gone; [docs/v2_plan.md](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/blob/main/docs/v2_plan.md) lists what was removed and why. RegressionAndOtherStories.jl does not depend on StatisticalRethinking.jl: the functions started there, but ROS keeps its own copy, so changes made for the Statistical Rethinking projects don't affect the ROS notebooks.
+    v3 removes `arm_datadir` and the datasets of Gelman and Hill's ARM book, which are now in [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl). v2 was breaking too: the v0.19 support functions that v1 still contained, and the raw ROS-Examples and ARM files no notebook reads, are gone; [docs/v2_plan.md](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/blob/main/docs/v2_plan.md) lists what was removed and why. RegressionAndOtherStories.jl does not depend on StatisticalRethinking.jl: since v4.1 both take the functions they share from StatBookSuiteTools.jl. ROS allows one minor version of it, and moves to the next when its notebooks have been checked, so a change made for another book doesn't reach the ROS notebooks unnoticed.
 
 ## The projects
 
@@ -39,14 +39,14 @@ All three run on Julia 1.11 or later.
 
 ## RegressionAndOtherStories.jl
 
-RegressionAndOtherStories.jl holds the datasets the notebooks read, with the scripts that made them from ROS-Examples, and the functions the projects use: `link`, `model_summary`, `summary_value`, `compare_posteriors`, `lppd`, `psisloo`, `waic`, the Stan-style `*_lpmf` functions, `notebook_layout` and `getellipsepoints` (see [Functions](@ref)).
+RegressionAndOtherStories.jl holds the datasets the notebooks read, with the scripts that made them from ROS-Examples, and exports the functions of StatBookSuiteTools.jl that the projects use: `link`, `model_summary`, `summary_value`, `compare_posteriors`, `lppd`, `psisloo`, `waic`, the Stan-style `*_lpmf` functions, `notebook_layout` and `getellipsepoints` (see [Functions](@ref)).
 
-Code that needs a heavy package is a package extension, which loads with that package:
+Code that needs a heavy package is a package extension of StatBookSuiteTools.jl, which loads with that package:
 
 * the samplers: CmdStan.jl, DynamicHMC.jl and Turing.jl; see [Using a sampler](@ref);
 * the plotting functions `trankplot` and `plot_chains`, with Makie.
 
-So the organization has two layers: RegressionAndOtherStories.jl and the notebook projects. Until v3 there was a layer in between, with a support package for each sampler; see [Moving from the support packages](@ref).
+So the organization has two layers: RegressionAndOtherStories.jl and the notebook projects. Below them is StatBookSuiteTools.jl, with the code that several book suites share. Until v3 there was a layer in between, with a support package for each sampler; see [Moving from the support packages](@ref).
 
 ## Running the notebooks
 

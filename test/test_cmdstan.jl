@@ -1,73 +1,23 @@
-@testset "CmdStan.jl helpers" begin
-    @test Base.get_extension(RegressionAndOtherStories, :CmdStanExt) !== nothing
+@testset "CmdStan.jl" begin
+    @test Base.get_extension(StatBookSuiteTools, :CmdStanExt) !== nothing
+    @test cmdstan_info().regressionandotherstories == pkgversion(RegressionAndOtherStories)
     if haskey(ENV, "CMDSTAN")
-        stan_model = "
-        data { int N; vector[N] y; }
-        parameters { real mu; real<lower=0> sigma; vector[2] b; }
-        model { mu ~ normal(0, 5); sigma ~ exponential(1); b ~ normal(0, 1);
-                y ~ normal(mu, sigma); }"
-        Random.seed!(1)
-        m = StanModel("rossupport", stan_model)
-        data = (N = 50, y = randn(50) .+ 3)
-        fit = stan(m, Sample(); data, seed = 1)
-
-        post = posterior_df(fit)
-        @test names(post) == ["mu", "sigma", "b.1", "b.2"]
-        @test nrow(post) == 4000
-        @test mean(post.mu) ≈ 3 atol = 0.5
-
-        nested = posterior_df(fit; nested = true)
-        @test names(nested) == ["mu", "sigma", "b"]
-        @test nrow(nested) == 4000
-        @test nested.b[1] isa Vector && length(nested.b[1]) == 2
-        @test nested.mu == post.mu
-        @test [b[2] for b in nested.b] == post[:, "b.2"]
-
-        fs = fit_summary(fit, [:mu, :b, :nothere])
-        @test fs.name == ["mu", "b[1]", "b[2]"]
-        @test nrow(fit_summary(fit)) > 4
-
-        q = quap(m; data, init = (mu = 3.0, sigma = 1.0, b = [0.0, 0.0]), seed = 1)
-        @test distr(q) isa MvNormal && length(distr(q)) == 4
-        @test names(posterior_df(q)) == ["mu", "sigma", "b.1", "b.2"]
-
-        q1 = quap(StanModel("rossupport1",
-            "data { int W; int L; } parameters { real<lower=0, upper=1> p; }
-             model { W ~ binomial(W + L, p); }"); data = (W = 6, L = 3), init = (p = 0.5,))
-        @test distr(q1) isa Normal
-        @test mean(distr(q1)) ≈ 2 / 3 atol = 0.01
-
-        # loglik with a StanResult and a QuapResult
-        ll_model = "
-        data { int N; vector[N] y; real mu0; }
-        parameters { real<lower=0> sigma; }
-        model { sigma ~ exponential(1); y ~ normal(mu0, sigma); }
-        generated quantities { vector[N] log_lik;
-            for (i in 1:N) log_lik[i] = normal_lpdf(y[i] | mu0, sigma); }"
-        mll = StanModel("rossupport_ll", ll_model)
-        fit_good = stan(mll, Sample(); data = (data..., mu0 = 3.0), seed = 1)
-        q_poor = quap(mll; data = (data..., mu0 = 0.0), init = (sigma = 3.0,), seed = 1)
-        @test size(loglik(fit_good)) == (4000, 50)
-        @test size(loglik(q_poor), 2) == 50
-        @test sum(lppd(loglik(fit_good))) > sum(lppd(loglik(q_poor)))
+        # Election and economy (chapter 7): vote ~ growth
+        hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
+        m = StanModel("hibbs", "
+            data { int N; vector[N] x; vector[N] y; }
+            parameters { real a; real b; real<lower=0> sigma; }
+            model { y ~ normal(a + b * x, sigma); }")
+        data = (N = nrow(hibbs), x = hibbs.growth, y = hibbs.vote)
+        post = posterior_df(stan(m, Sample(); data, seed = 1))
+        @test names(post) == ["a", "b", "sigma"]
+        # The book's fit: 46.3 + 3.0 growth, residual sd 3.9
+        @test median(post.a) ≈ 46.3 atol = 0.3
+        @test median(post.b) ≈ 3.0 atol = 0.15
+        @test median(post.sigma) ≈ 3.9 atol = 0.2
+        q = quap(m; data, init = (a = 40.0, b = 1.0, sigma = 5.0), seed = 1)
+        @test distr(q) isa MvNormal && length(distr(q)) == 3
     else
         @info "CMDSTAN not set: skipping the CmdStan.jl tests"
-    end
-end
-
-@testset "cmdstan_info" begin
-    info = cmdstan_info()
-    @test info.regressionandotherstories >= v"4"
-    @test info.cmdstan_jl >= v"7"
-    if haskey(ENV, "CMDSTAN")
-        @test info.cmdstan_home == ENV["CMDSTAN"]
-        @test info.cmdstan_version isa VersionNumber
-    end
-    # Without any CmdStan location set
-    withenv("CMDSTAN" => nothing, "JULIA_CMDSTAN_HOME" => nothing, "CMDSTAN_HOME" => nothing) do
-        if CmdStan._CMDSTAN_HOME[] == ""
-            @test cmdstan_info().cmdstan_home === nothing
-            @test cmdstan_info().cmdstan_version === nothing
-        end
     end
 end

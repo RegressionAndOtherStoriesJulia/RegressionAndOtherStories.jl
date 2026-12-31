@@ -1,12 +1,16 @@
 using Documenter, RegressionAndOtherStories
+using RegressionAndOtherStories: StatBookSuiteTools
 
-# Load the packages that activate RegressionAndOtherStories.jl's extensions, so the
+# Load the packages that activate StatBookSuiteTools.jl's extensions, so the
 # docstrings of the extension methods are included as well.
 using CmdStan, DynamicHMC, Turing, MCMCChains, CairoMakie
 
 makedocs(
-    modules = [RegressionAndOtherStories; [Base.get_extension(RegressionAndOtherStories, e)
+    modules = [RegressionAndOtherStories; StatBookSuiteTools; [Base.get_extension(StatBookSuiteTools, e)
         for e in (:CmdStanExt, :DynamicHMCExt, :TuringExt, :MakieExt)]],
+    # The functions of StatBookSuiteTools.jl that the notebooks don't use are not listed
+    checkdocs_ignored_modules = [StatBookSuiteTools],
+    doctest = false,   # StatBookSuiteTools.jl runs the doctests of its functions
     format = Documenter.HTML(; prettyurls = haskey(ENV, "GITHUB_ACTIONS"), edit_link = "main"),
     authors = "Rob J Goedman and contributors.",
     sitename = "RegressionAndOtherStories.jl",

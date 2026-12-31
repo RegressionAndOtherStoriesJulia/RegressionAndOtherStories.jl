@@ -135,7 +135,7 @@ Each project's *Notebooks* workflow runs the same script every Sunday, and can b
 
 ## Tests of the packages
 
-RegressionAndOtherStories.jl has its own tests, of its functions. Run them with Julia's package manager, e.g.:
+RegressionAndOtherStories.jl has its own tests, of its data and the use of each sampler. The tests of the functions are in [StatBookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl). Run them with Julia's package manager, e.g.:
 
 ```julia
 using Pkg

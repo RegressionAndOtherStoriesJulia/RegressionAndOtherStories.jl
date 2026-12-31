@@ -1,4 +1,4 @@
-# RegressionAndOtherStories v3
+# RegressionAndOtherStories v4
 
 [![CI](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/actions/workflows/CI.yml)
 [![Coverage](https://codecov.io/gh/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl)
@@ -12,7 +12,7 @@
 
 The RegressionAndOtherStoriesJulia organization offers Julia projects that work through those examples, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
-RegressionAndOtherStories.jl is the shared base of these projects: it holds the ROS datasets the notebooks read (`ros_datadir`) and the functions the notebooks share (`posterior_df`, `model_summary`, `link`, `lppd`, `psisloo`, the plotting functions, …). The code for each sampler is a package extension, which loads with that sampler's package.
+RegressionAndOtherStories.jl is the shared base of these projects: it holds the ROS datasets the notebooks read (`ros_datadir`) and gives them their functions (`posterior_df`, `model_summary`, `link`, `lppd`, `psisloo`, the plotting functions, …). Those come from [StatBookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl), which this suite shares with those of other books. The code for each sampler loads with that sampler's package.
 
 > **Note:** v4 takes in the code of the three support packages (`RegressionAndOtherStoriesCmdStanPlutoSupport`, `...DHMCPlutoSupport` and `...TuringPlutoSupport`), which are no longer needed; [Moving from the support packages](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/samplers/#Moving-from-the-support-packages) shows what changes. v3 removes `arm_datadir` and the datasets of the ARM book, which are now in [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl). v2 was breaking too: the v0.19 support functions that v1 still contained (and the raw ROS-Examples and ARM files no notebook reads) are gone; `docs/v2_plan.md` lists what was removed and why.
 

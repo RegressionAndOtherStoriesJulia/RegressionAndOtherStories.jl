@@ -5,9 +5,10 @@ The datasets and the functions shared by the three Regression and Other Stories
 notebook projects: RegressionAndOtherStoriesCmdStanPluto,
 RegressionAndOtherStoriesDHMCPluto and RegressionAndOtherStoriesTuringPluto.
 
-It holds the ROS datasets (`ros_datadir`) and the functions the notebooks share
-(`model_summary`, `link`, `lppd`, `psisloo`, …). The code for each sampler and the plotting
-functions live in package extensions, which load with these packages:
+It holds the ROS datasets (`ros_datadir`) and exports the functions of StatBookSuiteTools.jl
+that the notebooks use, and share with those of other books (`posterior_df`, `model_summary`,
+`link`, `lppd`, `psisloo`, …). The code for each sampler and the plotting functions load with
+these packages:
 
 * `using CmdStan`: `posterior_df`, `fit_summary`, `distr` and `loglik` for CmdStan.jl results,
   `compare_with_stan`, `cmdstan_info`;
@@ -23,17 +24,8 @@ using Reexport
 @reexport using StatsBase, Statistics, Random, LinearAlgebra
 @reexport using NamedArrays, KernelDensity, LaTeXStrings, Graphs
 
-using PSIS: PSIS
-using MCMCDiagnosticTools: ess_rhat
-using StatsFuns: logistic, logsumexp, log1pexp, softmax, logaddexp, log1mexp
-using SpecialFunctions: loggamma, logabsbinomial
-using CategoricalArrays: CategoricalArrays
-using DocStringExtensions: SIGNATURES
-
-"""
-Default figure size used by the plotting functions and the notebooks.
-"""
-default_figure_resolution = (1100, 600)
+# The functions that the notebooks of several book suites share
+using StatBookSuiteTools
 
 """
     ros_datadir(parts...)
@@ -47,64 +39,61 @@ hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
 """
 ros_datadir(parts...) = normpath(joinpath(@__DIR__, "..", "data", "ROS", parts...))
 
-"""
-    jitter(x, j = 0.5)
-
-`x` plus a random draw from `Uniform(-j, j)`, to spread overlapping points in a
-plot.
-"""
-jitter(x, j = 0.5) = x + rand(Uniform(-j, j))
-
-# Generic functions the sampler extensions add methods to
-include("interface.jl")
-
-include("general/link.jl")
-include("general/model_summary.jl")
-include("general/summary_value.jl")
-include("general/scale.jl")
-include("general/compare_posteriors.jl")
-include("general/layout.jl")
-
-# Log probabilities and model comparison
-include("loo/lpmf.jl")
-include("loo/lppd.jl")
-include("loo/psis.jl")
-include("loo/loglik.jl")
-
-# Functions of the sampler extensions: stubs, and what needs no sampler package
-include("samplers/draws.jl")
-include("samplers/dhmc.jl")
-include("samplers/turing.jl")
-include("samplers/quap.jl")
-include("samplers/stan.jl")
-
-include("plotting/ellipse.jl")
-# Internal utilities for the plotting extension
-include("plotting/bin_vector.jl")
-include("plotting/rank_vector.jl")
-# Function stubs filled in by the Makie extension
-include("plotting/stubs.jl")
-
-function __init__()
-    Base.Experimental.register_error_hint(extension_error_hint, MethodError)
-end
-
+# The functions of StatBookSuiteTools.jl that the notebooks use
 export
-    ros_datadir,
+    # draws and summaries
+    posterior_df,
+    fit_summary,
+    distr,
+    model_summary,
+    summary_value,
+    compare_posteriors,
+    link,
+    scale_df_cols!,
     jitter,
-    default_figure_resolution,
+    # samplers
+    compare_with_stan,
+    cmdstan_info,
+    DHMCResult,
+    dhmc_sample,
+    draws_array,
+    dhmc_summary,
+    tree_summary,
+    dhmc_elapsed,
+    DHMCQuap,
+    dhmc_quap,
+    turing_sample,
+    turing_summary,
+    sampler_summary,
+    turing_elapsed,
+    TuringQuap,
+    turing_quap,
+    # log probabilities and model comparison
     logistic,
     logsumexp,
     log1pexp,
     softmax,
     logaddexp,
     log1mexp,
-    summary_value,
-    notebook_layout,
     binomial_logit_lpmf,
     poisson_log_lpmf,
     categorical_logit_lpmf,
     neg_binomial_2_log_lpmf,
-    ordered_logistic_lpmf
+    ordered_logistic_lpmf,
+    loglik,
+    lppd,
+    psisloo,
+    pk_qualify,
+    waic,
+    var2,
+    # plots and notebooks
+    trankplot,
+    plot_chains,
+    getellipsepoints,
+    notebook_layout,
+    default_figure_resolution
+
+export
+    ros_datadir
 
 end # module

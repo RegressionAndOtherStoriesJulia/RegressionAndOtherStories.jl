@@ -1,6 +1,6 @@
 # Functions
 
-The datasets and shared functions of RegressionAndOtherStories.jl.
+The datasets and functions of RegressionAndOtherStories.jl. The functions come from [StatBookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl) and are exported here.
 
 ```@docs
 RegressionAndOtherStories
@@ -14,7 +14,7 @@ ros_datadir
 
 ## Posteriors and summaries
 
-`posterior_df`, `fit_summary` and `distr` get their methods from the extension of each sampler; see [Using a sampler](@ref).
+`posterior_df`, `fit_summary` and `distr` get their methods when the package of the sampler is loaded; see [Using a sampler](@ref).
 
 ```@docs
 posterior_df
@@ -46,7 +46,7 @@ var2
 
 ## CmdStan.jl
 
-Implemented in the CmdStan extension (`using CmdStan`).
+These need `using CmdStan`.
 
 ```@docs
 compare_with_stan
@@ -55,7 +55,7 @@ cmdstan_info
 
 ## DynamicHMC.jl
 
-Implemented in the DynamicHMC extension (`using DynamicHMC`).
+These need `using DynamicHMC`.
 
 ```@docs
 dhmc_sample
@@ -70,7 +70,7 @@ dhmc_elapsed
 
 ## Turing.jl
 
-Implemented in the Turing extension (`using Turing, MCMCChains`). [`draws_array`](@ref) also works on `Chains`.
+These need `using Turing, MCMCChains`. [`draws_array`](@ref) also works on `Chains`.
 
 ```@docs
 turing_sample

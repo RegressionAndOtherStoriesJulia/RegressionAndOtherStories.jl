@@ -1,5 +1,11 @@
 # RegressionAndOtherStories.jl: versions
 
+## Version 4.1.0
+
+1. The functions, and the code for each sampler, come from [StatBookSuiteTools.jl](https://github.com/StatisticalRethinkingJulia/StatBookSuiteTools.jl), which the ARM, SR and ROS suites share. The same names are exported, and the notebooks' `using` lines stay the same.
+2. `turing_sample` no longer keeps the last warmup step as the first draw of each chain, so its results change slightly.
+3. `dhmc_sample` rejects steps where the model throws a `DomainError`, as Stan does, looks for a valid starting point, takes a starting point per chain and a `delta`, and checks the compiled ReverseDiff tape.
+
 ## Version 4.0.0
 
 1. The code of the three support packages (RegressionAndOtherStoriesCmdStanPlutoSupport, RegressionAndOtherStoriesDHMCPlutoSupport and RegressionAndOtherStoriesTuringPlutoSupport) is now in RegressionAndOtherStories.jl, as package extensions: it loads with `using CmdStan`, `using DynamicHMC` or `using Turing, MCMCChains`. [Using a sampler](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/samplers/) has an example of each.
