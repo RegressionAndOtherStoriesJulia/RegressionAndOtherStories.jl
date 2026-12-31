@@ -1,5 +1,11 @@
 # RegressionAndOtherStories.jl: versions
 
+## Version 4.0.0
+
+1. The code of the three support packages (RegressionAndOtherStoriesCmdStanPlutoSupport, RegressionAndOtherStoriesDHMCPlutoSupport and RegressionAndOtherStoriesTuringPlutoSupport) is now in RegressionAndOtherStories.jl, as package extensions: it loads with `using CmdStan`, `using DynamicHMC` or `using Turing, MCMCChains`. [Using a sampler](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/samplers/) has an example of each.
+2. Breaking: the support packages work with v3 only. [Moving from the support packages](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/samplers/#Moving-from-the-support-packages) lists what changes, such as the packages they re-exported.
+3. `dhmc_summary` and `turing_summary` can select parameters, and a function called without its sampler says which package to load.
+
 ## Version 3.0.0
 
 1. Breaking: `arm_datadir` and the datasets of Gelman and Hill's *Data Analysis Using Regression and Multilevel/Hierarchical Models* (`data/ARM/`) are removed. The notebooks for that book, which were the only ones to read them, are now in the [ARMModelingJulia](https://github.com/ARMModelingJulia) projects; [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl) has the same files and its own `arm_datadir`. Nothing else changed.

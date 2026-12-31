@@ -111,7 +111,7 @@ end
 end
 
 @testset "generic functions" begin
-    # Declared here; methods come from the CmdStan extension and the support packages
+    # Declared here; methods come from the sampler extensions
     for f in (posterior_df, fit_summary, distr)
         @test f isa Function
         @test parentmodule(f) === RegressionAndOtherStories

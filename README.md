@@ -10,19 +10,19 @@
 
 [Regression and Other Stories](https://avehtari.github.io/ROS-Examples/) (ROS) by Andrew Gelman, Jennifer Hill and Aki Vehtari teaches applied regression through worked examples, with R code (rstanarm, brms) and data in [ROS-Examples](https://github.com/avehtari/ROS-Examples).
 
-The RegressionAndOtherStoriesJulia organization offers Julia projects that work through those examples, chapter by chapter, in [Pluto](https://plutojl.org) notebooks. Each project has a support package with the functions its notebooks use.
+The RegressionAndOtherStoriesJulia organization offers Julia projects that work through those examples, chapter by chapter, in [Pluto](https://plutojl.org) notebooks.
 
-RegressionAndOtherStories.jl is the shared base of these projects: it holds the ROS datasets the notebooks read (`ros_datadir`) and the functions the notebooks share (`posterior_df`, `model_summary`, `link`, `lppd`, `psisloo`, the plotting functions, …). Each project's support package re-exports it and adds the code for its sampler.
+RegressionAndOtherStories.jl is the shared base of these projects: it holds the ROS datasets the notebooks read (`ros_datadir`) and the functions the notebooks share (`posterior_df`, `model_summary`, `link`, `lppd`, `psisloo`, the plotting functions, …). The code for each sampler is a package extension, which loads with that sampler's package.
 
-> **Note:** v3 removes `arm_datadir` and the datasets of the ARM book, which are now in [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl). v2 was breaking too: the v0.19 support functions that v1 still contained (and the raw ROS-Examples and ARM files no notebook reads) are gone; `docs/v2_plan.md` lists what was removed and why.
+> **Note:** v4 takes in the code of the three support packages (`RegressionAndOtherStoriesCmdStanPlutoSupport`, `...DHMCPlutoSupport` and `...TuringPlutoSupport`), which are no longer needed; [Moving from the support packages](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/samplers/#Moving-from-the-support-packages) shows what changes. v3 removes `arm_datadir` and the datasets of the ARM book, which are now in [ARMModeling.jl](https://github.com/ARMModelingJulia/ARMModeling.jl). v2 was breaking too: the v0.19 support functions that v1 still contained (and the raw ROS-Examples and ARM files no notebook reads) are gone; `docs/v2_plan.md` lists what was removed and why.
 
 ## The projects
 
-| Project | Sampler | Support package |
-|:--|:--|:--|
-| [RegressionAndOtherStoriesCmdStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl) | [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) | [RegressionAndOtherStoriesCmdStanPlutoSupport.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPlutoSupport.jl) |
-| [RegressionAndOtherStoriesDHMCPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPluto.jl) | [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) | [RegressionAndOtherStoriesDHMCPlutoSupport.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPlutoSupport.jl) |
-| [RegressionAndOtherStoriesTuringPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesTuringPluto.jl) | [Turing.jl](https://github.com/TuringLang/Turing.jl) | [RegressionAndOtherStoriesTuringPlutoSupport.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesTuringPlutoSupport.jl) |
+| Project | Sampler |
+|:--|:--|
+| [RegressionAndOtherStoriesCmdStanPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesCmdStanPluto.jl) | [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl) |
+| [RegressionAndOtherStoriesDHMCPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesDHMCPluto.jl) | [DynamicHMC.jl](https://github.com/tpapp/DynamicHMC.jl) |
+| [RegressionAndOtherStoriesTuringPluto.jl](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStoriesTuringPluto.jl) | [Turing.jl](https://github.com/TuringLang/Turing.jl) |
 
 * To follow the book with the models it runs (rstanarm and brms are front ends to Stan), use the **CmdStan** project. It needs a CmdStan installation.
 * To see the models written out in Julia, without a modelling language, use the **DynamicHMC** project.
@@ -30,8 +30,9 @@ RegressionAndOtherStories.jl is the shared base of these projects: it holds the 
 
 ## Documentation
 
-The [documentation](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/) describes the projects and the support packages in more detail, and has:
+The [documentation](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/) describes the projects in more detail, and has:
 
+* [Using a sampler](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/samplers/): what to load for CmdStan.jl, DynamicHMC.jl or Turing.jl, with an example of each;
 * [Results per chapter](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/results/): the CmdStan notebooks compared with the book, and DHMC and Turing against Stan;
 * [Open items per chapter](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/open_items/): where the CmdStan notebooks still differ from the book;
 * [Testing the notebooks](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/testing/): the test script of the notebook projects and its `ROS_...` variables, with examples;
@@ -39,13 +40,11 @@ The [documentation](https://regressionandotherstoriesjulia.github.io/RegressionA
 
 How the packages and notebook projects of a book are put together is described, for maintainers, in the [Guidelines for a book suite](https://statisticalrethinkingjulia.github.io/StatisticalRethinking.jl/dev/guidelines/) of StatisticalRethinking.jl. [Suite notes](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/suite_notes/) gives the ROS names for them, and the places where ROS deliberately differs.
 
-Each support package has its own documentation, with its contents, an example and the reference of its functions: [CmdStan](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesCmdStanPlutoSupport.jl/dev/), [DynamicHMC](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesDHMCPlutoSupport.jl/dev/) and [Turing](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStoriesTuringPlutoSupport.jl/dev/).
-
 The changes in each version are listed in [NEWS.md](NEWS.md).
 
 ## Running the notebooks
 
-Each project is a Julia environment with chapter-by-chapter Pluto notebooks. Installing a project pulls in both RegressionAndOtherStories.jl and the support package for its sampler; you do not add them yourself. The projects run on Julia 1.11 or later. Clone a project into `~/.julia/dev` (the notebooks activate the environment at that path) and follow its README; [Running the notebooks](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/#Running-the-notebooks) shows the steps.
+Each project is a Julia environment with chapter-by-chapter Pluto notebooks. Installing a project pulls in RegressionAndOtherStories.jl and the packages of its sampler; you do not add them yourself. The projects run on Julia 1.11 or later. Clone a project into `~/.julia/dev` (the notebooks activate the environment at that path) and follow its README; [Running the notebooks](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/#Running-the-notebooks) shows the steps.
 
 ## Using RegressionAndOtherStories.jl on its own
 
@@ -60,7 +59,7 @@ using RegressionAndOtherStories
 hibbs = CSV.read(ros_datadir("ElectionsEconomy", "hibbs.csv"), DataFrame)
 ```
 
-To use them with a sampler, add that sampler's support package instead; it re-exports RegressionAndOtherStories.jl.
+To use them with a sampler, also add and load the packages of that sampler: CmdStan.jl; DynamicHMC.jl and TransformVariables.jl; or Turing.jl and MCMCChains.jl. [Using a sampler](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/samplers/) has an example of each.
 
 ## License
 

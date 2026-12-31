@@ -5,15 +5,15 @@ The datasets and the functions shared by the three Regression and Other Stories
 notebook projects: RegressionAndOtherStoriesCmdStanPluto,
 RegressionAndOtherStoriesDHMCPluto and RegressionAndOtherStoriesTuringPluto.
 
-Each project loads its support package (RegressionAndOtherStoriesCmdStanPlutoSupport,
-RegressionAndOtherStoriesDHMCPlutoSupport or RegressionAndOtherStoriesTuringPlutoSupport),
-which re-exports this package and adds the code for its sampler.
+It holds the ROS datasets (`ros_datadir`) and the functions the notebooks share
+(`model_summary`, `link`, `lppd`, `psisloo`, …). The code for each sampler and the plotting
+functions live in package extensions, which load with these packages:
 
-It holds the ROS datasets (`ros_datadir`) and the functions the notebooks
-share (`posterior_df`, `model_summary`, `link`, `lppd`,
-`psisloo`, …). The methods for CmdStan.jl results and the plotting functions
-live in package extensions and become available once CmdStan or Makie/CairoMakie
-is loaded.
+* `using CmdStan`: `posterior_df`, `fit_summary`, `distr` and `loglik` for CmdStan.jl results,
+  `compare_with_stan`, `cmdstan_info`;
+* `using DynamicHMC`: `dhmc_sample`, `dhmc_quap` and the functions for their results;
+* `using Turing, MCMCChains`: `turing_sample`, `turing_quap` and the functions for their results;
+* `using Makie` or `using CairoMakie`: the plotting functions.
 """
 module RegressionAndOtherStories
 
@@ -24,6 +24,7 @@ using Reexport
 @reexport using NamedArrays, KernelDensity, LaTeXStrings, Graphs
 
 using PSIS: PSIS
+using MCMCDiagnosticTools: ess_rhat
 using StatsFuns: logistic, logsumexp, log1pexp, softmax, logaddexp, log1mexp
 using SpecialFunctions: loggamma, logabsbinomial
 using CategoricalArrays: CategoricalArrays
@@ -54,7 +55,7 @@ plot.
 """
 jitter(x, j = 0.5) = x + rand(Uniform(-j, j))
 
-# Generic functions the support packages and the CmdStan extension add methods to
+# Generic functions the sampler extensions add methods to
 include("interface.jl")
 
 include("general/link.jl")
@@ -70,6 +71,13 @@ include("loo/lppd.jl")
 include("loo/psis.jl")
 include("loo/loglik.jl")
 
+# Functions of the sampler extensions: stubs, and what needs no sampler package
+include("samplers/draws.jl")
+include("samplers/dhmc.jl")
+include("samplers/turing.jl")
+include("samplers/quap.jl")
+include("samplers/stan.jl")
+
 include("plotting/ellipse.jl")
 # Internal utilities for the plotting extension
 include("plotting/bin_vector.jl")
@@ -78,7 +86,7 @@ include("plotting/rank_vector.jl")
 include("plotting/stubs.jl")
 
 function __init__()
-    Base.Experimental.register_error_hint(cmdstan_error_hint, MethodError)
+    Base.Experimental.register_error_hint(extension_error_hint, MethodError)
 end
 
 export
