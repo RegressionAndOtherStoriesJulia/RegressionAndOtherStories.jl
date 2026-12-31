@@ -1,0 +1,5 @@
+notebook,model,build_s
+15.02,fit_probit,3.25
+15.02,fit_401,4.61
+15.02,logit (contaminated),1.66
+15.02,robit (contaminated),1.55
