@@ -18,7 +18,7 @@ TODO
 * The models, data and Stan programs are those of the Stan comparison at the end of the DHMC and Turing notebooks. The notebooks fit more models than they compare; the others are not in the tables.
 * The notebooks that simulate data were run with the same random numbers for each sampler, so the three samplers were given the same data.
 * The first run of a Julia model compiles its code, and CmdStan builds an executable for each program. Neither is part of the times.
-* TODO machine and versions
+* Rob-Neo: a MacBook with an Apple A18 Pro (6 cores) and 8 GB of memory, macOS 27.4. Julia 1.13.1, CmdStan 2.40.0, CmdStan.jl 7.0.3, DynamicHMC.jl 3.6.2 and Turing.jl 0.49.1.
 
 The scripts and the time of every run are in [results/timings](https://github.com/RegressionAndOtherStoriesJulia/RegressionAndOtherStories.jl/tree/main/results/timings).
 
