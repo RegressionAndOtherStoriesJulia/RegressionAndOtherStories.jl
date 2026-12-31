@@ -1,0 +1,6 @@
+notebook,model,build_s
+15.03,fit_logit_1,4.12
+15.03,fit_probit_1,1.92
+15.03,fit_1b,2.67
+15.03,roach_nb,3.71
+15.03,roach_zinb,2.99

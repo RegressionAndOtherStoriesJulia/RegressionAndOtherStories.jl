@@ -34,6 +34,7 @@ The [documentation](https://regressionandotherstoriesjulia.github.io/RegressionA
 
 * [Using a sampler](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/samplers/): what to load for CmdStan.jl, DynamicHMC.jl or Turing.jl, with an example of each;
 * [Results per chapter](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/results/): the CmdStan notebooks compared with the book, and DHMC and Turing against Stan;
+* [Timings of the samplers](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/timings/): how long CmdStan, DHMC and Turing take for the same models, on one machine;
 * [Open items per chapter](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/open_items/): where the CmdStan notebooks still differ from the book;
 * [Testing the notebooks](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/testing/): the test script of the notebook projects and its `ROS_...` variables, with examples;
 * [Functions](https://regressionandotherstoriesjulia.github.io/RegressionAndOtherStories.jl/dev/functions/): the reference of RegressionAndOtherStories.jl's functions.
