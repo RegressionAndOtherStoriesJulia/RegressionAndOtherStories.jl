@@ -40,8 +40,6 @@ The scripts and the time of every run are in [results/timings](https://github.co
 
 The sum over the models of the time of the slowest chain, warmup and sampling together.
 
-<!-- totals -->
-
 | Ch. | Models | CmdStan (s) | DHMC (s) | Turing (s) |
 |:--|--:|--:|--:|--:|
 | 0 | 1 | 0.037 | 0.017 | 0.039 |
@@ -67,13 +65,9 @@ The sum over the models of the time of the slowest chain, warmup and sampling to
 | 22 | 5 | 28.5 | 82.2 | 99.7 |
 | **All** | 87 | 220 | 316 | 388 |
 
-<!-- end totals -->
-
 ## Load of the machine
 
 The median over the models of the load just before a run. It includes what the previous run left behind.
-
-<!-- loads -->
 
 | Ch. | CmdStan | DHMC | Turing |
 |:--|--:|--:|--:|
@@ -99,13 +93,9 @@ The median over the models of the load just before a run. It includes what the p
 | 21 | 2.2 | 2.9 | 2.8 |
 | 22 | 2.8 | 3.3 | 3.4 |
 
-<!-- end loads -->
-
 ## Every model
 
 The time of the slowest chain, the smallest bulk ESS over the parameters, that ESS divided by the time, and the largest number of divergent transitions in a run. Many models take less than 0.1 seconds, where small differences are noise. A model that several notebooks use has a line for each.
-
-<!-- fits -->
 
 | Notebook | Model | Build (s) | CmdStan (s) | DHMC (s) | Turing (s) | CmdStan min. ESS | DHMC min. ESS | Turing min. ESS | CmdStan ESS/s | DHMC ESS/s | Turing ESS/s | CmdStan divergent | DHMC divergent | Turing divergent |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -196,5 +186,3 @@ The time of the slowest chain, the smallest bulk ESS over the parameters, that E
 | 22 | `pspline (question 1)` | 2.7 | 8.45 | 31.5 | 32.5 | 1128 | 1204 | 1285 | 134 | 42.5 | 40.9 | 49 | 42 | 29 |
 | 22 | `hibbs` | 2.5 | 0.049 | 0.032 | 0.081 | 1509 | 1538 | 1555 | 32807 | 43949 | 19294 | 0 | 0 | 0 |
 | 22 | `logit (100 predictors)` | 2.2 | 19.9 | 50.7 | 67.0 | 4328 | 4140 | 4850 | 220 | 82.7 | 71.9 | 0 | 0 | 0 |
-
-<!-- end fits -->
